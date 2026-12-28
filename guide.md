@@ -27,7 +27,7 @@ Per-criterion blind MAE: `loop` MAE `5.67` (models scored 9–10/10 on pixel-mat
 
 ## Canonical `measure` names
 
-The checks still waiting for a tool (`tool = ""`) are:
+No check has a tool yet (`tool = ""`). Besides `audio.duration`, `audio.loudness` and `image.aspect` these wait:
 
 | Category | Waiting | Measures (`tool = ""`) |
 |---|---|---|
