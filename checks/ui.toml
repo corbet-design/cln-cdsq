@@ -1,0 +1,228 @@
+# Checks for cdsu/form.toml (ui), in field order.
+contract = 1
+category = "ui"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect primary screens and interactive flows and compare overall temperament and feel against character, strongest first."
+ask = "Does the interface embody the temperament adjectives in character?"
+kept = "Overall interface feel matches character."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "model"
+how = "Use the main views and inspect whether the defining structural or behavioural trait named in signature stands out."
+ask = "Is the defining trait in signature clearly present in the interface?"
+kept = "The signature interface trait is unmistakable."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect every primary screen and interaction flow against every banned pattern, appearance, or friction listed in never."
+ask = "Is the interface completely free of every banned pattern in never?"
+kept = "Zero violations of never appear in the interface."
+reason = "off_brief"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Inspect colours, typography, spacing, border radii, and surface elevation across primary screens and compare against the referenced cdsl look entry."
+ask = "Do the interface's colours, type, spacing, and surfaces follow the referenced look?"
+kept = "Visual tokens match the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "navigation"
+who = "model"
+how = "Inspect top-level app chrome and view switching to verify none, top-bar, bottom-tabs, sidebar, split-panes, breadcrumbs, or command-first."
+ask = "Is primary view navigation structured as named in navigation?"
+kept = "Top-level navigation matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "secondary-views"
+who = "model"
+how = "Open a detail view, inspector, or secondary task and observe whether it opens inline, split-pane, side-sheet, bottom-sheet, popover, modal, or full-view."
+ask = "Do secondary tasks and inspectors open in the pattern named by secondary-views?"
+kept = "Detail and secondary views follow the entry's pattern."
+reason = ""
+
+[[check]]
+field = "grouping"
+who = "model"
+how = "Inspect how repeated items and sections are grouped visually (cards, bands, dividers, panes, or whitespace)."
+ask = "Are sections and repeated items grouped using the structure in grouping?"
+kept = "Structural grouping matches cards, bands, dividers, panes, or whitespace."
+reason = "off_style"
+
+[[check]]
+field = "density"
+who = "model"
+how = "Inspect row heights, control padding, and whitespace across primary lists, tables, and toolbars for compact, comfortable, or spacious density."
+ask = "Does control and row packing match compact, comfortable, or spacious?"
+kept = "Spacing density fits the entry."
+reason = "off_style"
+
+[[check]]
+field = "signifiers"
+who = "model"
+how = "Inspect interactive controls alongside static labels and surfaces to check how strongly affordances distinguish clickable/editable controls."
+ask = "Do interactive controls separate from static text at the strength named in signifiers?"
+kept = "Affordance contrast matches signifiers."
+reason = "off_style"
+
+# Source: W3C WAI-ARIA APG Keyboard Interface & GNOME HIG Pointer & Touch (https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/, https://developer.gnome.org/hig/guidelines/pointer-touch.html)
+[[check]]
+field = "input-mode"
+who = "person"
+how = "Complete the primary task once with keyboard only and once with pointer/touch (as applicable) to verify pointer-and-keyboard, keyboard-first, keyboard-only, touch-first, or touch-only."
+ask = "Can a user operate the interface smoothly under the primary input-mode?"
+kept = "All core tasks work smoothly under the specified input model."
+reason = ""
+
+[[check]]
+field = "control-labels"
+who = "model"
+how = "Inspect buttons and navigation items across views to check whether they show text-only, icon-and-text, icon-only, or role-appropriate mixed labels."
+ask = "Do buttons and navigation items follow control-labels?"
+kept = "Button and nav labelling matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "field-labels"
+who = "model"
+how = "Inspect form inputs across views to check whether labels sit above, inline, floating, or as placeholder."
+ask = "Are form input labels placed according to field-labels?"
+kept = "Form label placement matches above, inline, floating, or placeholder."
+reason = "off_style"
+
+[[check]]
+field = "action-reveal"
+who = "person"
+how = "Operate rows, cards, and list items at rest, on hover/focus, on selection, by swipe, and in overflow menus to verify how secondary actions appear."
+ask = "Do secondary item actions appear only as specified by action-reveal?"
+kept = "Secondary action visibility matches always-visible, on-hover-or-focus, on-select, swipe, or behind-menu."
+reason = ""
+
+# Source: NN/g 10 Usability Heuristics (https://www.nngroup.com/articles/ten-usability-heuristics/)
+[[check]]
+field = "validation-timing"
+who = "person"
+how = "Enter invalid input in a form field, move focus away, submit, and then edit the invalid field to observe whether validation triggers on-submit, on-blur, after-first-error (on submit/blur first, then live while correcting), or live."
+ask = "Does form validation appear at the moment set by validation-timing?"
+kept = "Validation timing matches on-submit, on-blur, after-first-error, or live."
+reason = ""
+
+# Source: NN/g 10 Usability Heuristics — Error prevention (https://www.nngroup.com/articles/ten-usability-heuristics/)
+[[check]]
+field = "destructive-guard"
+who = "person"
+how = "Trigger an irreversible or destructive action and verify it guards via confirm-dialog, type-to-confirm, undo-toast, hold-to-confirm, or executes with none."
+ask = "Do destructive actions protect the user with the guard in destructive-guard?"
+kept = "Destructive safeguard matches the entry."
+reason = ""
+
+[[check]]
+field = "shortcuts"
+who = "person"
+how = "Test keyboard shortcuts outside basic Tab/Enter/Escape against the supported scheme (modifier chords, single-key, command-palette, or empty for navigation only)."
+ask = "Do keyboard shortcuts follow the scheme in shortcuts?"
+kept = "Shortcut schemes work without conflicting with text inputs."
+reason = ""
+
+[[check]]
+field = "shortcut-hints"
+who = "model"
+how = "Inspect menus, buttons, tooltips, and footers for inline keycaps, underlined/bracketed mnemonics, or a persistent-bar (or hidden when empty)."
+ask = "Are active keybinding hints displayed according to shortcut-hints?"
+kept = "Keybinding hint visibility and placement match the entry."
+reason = ""
+
+# Source: W3C WCAG 2.2 SC 2.4.13 Focus Appearance (https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)
+[[check]]
+field = "focus-indicator"
+who = "model"
+how = "Step focus with Tab across interactive controls and inspect the visual marker (outline-ring, border-highlight, background-fill, or underline)."
+ask = "Does keyboard focus render clearly using focus-indicator?"
+kept = "Every interactive element shows the specified visible focus indicator."
+reason = "contrast"
+
+# Source: NN/g 10 Usability Heuristics — Visibility of system status (https://www.nngroup.com/articles/ten-usability-heuristics/)
+[[check]]
+field = "loading-feedback"
+who = "model"
+how = "Observe asynchronous operations and waits over 400 ms for skeleton, spinner, progress-bar, or inline-status indicators."
+ask = "Does background loading use only the feedback forms in loading-feedback?"
+kept = "Loading states match the listed indicator types."
+reason = ""
+
+[[check]]
+field = "notifications"
+who = "model"
+how = "Trigger transient notices and ongoing status alerts to verify they appear as toast, banner, inline, or status-line."
+ask = "Do notices and alerts render in the forms listed in notifications?"
+kept = "Notifications match the entry's listed surfaces."
+reason = ""
+
+[[check]]
+field = "empty-state"
+who = "model"
+how = "View an empty list or unpopulated view and classify as illustrated-guide, symbolic-action, or quiet-text."
+ask = "Does an unpopulated view follow empty-state?"
+kept = "Empty state presentation matches the entry."
+reason = "off_style"
+
+# Source: NN/g 10 Usability Heuristics — Error recovery (https://www.nngroup.com/articles/ten-usability-heuristics/)
+[[check]]
+field = "error-recovery"
+who = "model"
+how = "Inspect failure states and invalid submissions to verify where recovery guidance appears (inline, summary-banner, dialog, or status-line)."
+ask = "Are errors surfaced with recovery guidance via the surfaces in error-recovery?"
+kept = "Error surfacing and recovery controls match the entry."
+reason = ""
+
+[[check]]
+field = "motion"
+who = "model"
+how = "Inspect captured UI transition recordings and states against the referenced cdsm motion entry's duration, easing, and reveal rules."
+ask = "Do interface transitions follow the referenced motion entry?"
+kept = "Transition feel matches the linked cdsm motion."
+reason = ""
+
+[[check]]
+field = "appearance"
+who = "person"
+how = "Test runtime light/dark switching against OS preference and in-app controls to verify fixed, system, or user-toggle policy."
+ask = "Does light/dark polarity switching follow the policy in appearance?"
+kept = "Polarity switching matches fixed, system, or user-toggle."
+reason = "palette"
+
+# Source: W3C WCAG 2.2 SC 1.4.10 Reflow (https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+[[check]]
+field = "narrow-layout"
+who = "model"
+how = "Resize the viewport to 320 CSS px (or narrow terminal width) and verify adaptation matches drawer-and-stack, drill-down, bottom-nav, hide-secondary, scroll, or fixed."
+ask = "Does shrinking the viewport adapt layout according to narrow-layout?"
+kept = "Narrow-width behaviour matches the entry without broken overlap."
+reason = ""
+
+# Source: W3C WCAG 2.2 SC 2.5.8 Target Size (Minimum) (https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+[[check]]
+field = "target-size"
+who = "code"
+how = "Query bounding rectangles of all interactive pointer controls in CSS/logical px and verify min(width, height) >= target-size (skip when 0 for keyboard-only cell grids)."
+measure = "layout.target_size"
+tool = ""
+kept = "Every pointer target meets at least target-size px in both dimensions."
+reason = ""
+
+[[check]]
+field = "reduced-motion"
+who = "person"
+how = "Enable OS prefers-reduced-motion and trigger transitions, loaders, and drawers to verify none, opacity-only, or essential-only."
+ask = "When reduced motion is requested, do animations obey reduced-motion?"
+kept = "Reduced-motion mode removes non-essential motion as configured."
+reason = ""

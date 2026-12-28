@@ -1,0 +1,295 @@
+# Checks for cdsf/form.toml (face), in field order.
+contract = 1
+category = "face"
+
+[[check]]
+field = "character"
+who = "person"
+how = "View the portrait blind for 3–5 seconds and check whether the face and bearing embody the adjectives in character, strongest first."
+ask = "Do the face and bearing read with the adjectives in character?"
+kept = "The blind viewer judges that the portrait conveys the listed character traits."
+reason = ""
+
+[[check]]
+field = "signature"
+who = "model"
+how = "Inspect the face across frontal and three-quarter shots for the one configural or visual trait named in signature."
+ask = "Is the defining visual trait in signature clearly recognisable across shots?"
+kept = "The signature trait holds consistently across renders."
+reason = ""
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect skin, brows, features, hair, and props against every prohibited change or loss listed in never."
+ask = "Is the face completely free of every forbidden change or trait in never?"
+kept = "None of the exclusions in never appears in the portrait."
+reason = "off_brief"
+
+# Source: Monk Skin Tone / perceived facial attribute annotation (https://arxiv.org/html/2305.09073v3)
+[[check]]
+field = "age"
+who = "model"
+how = "Examine facial proportions, skin elasticity, lines, and hair greying in a clear frontal/three-quarter view and estimate apparent age in years."
+ask = "Does the face appear within roughly +/-5 years of age?"
+kept = "Estimated age sits near the entry's age target."
+reason = ""
+
+[[check]]
+field = "presentation"
+who = "model"
+how = "Evaluate overall facial bone structure, soft tissue, styling, and grooming cues for feminine, masculine, or androgynous presentation."
+ask = "Does the face read as the gender presentation named in presentation?"
+kept = "Perceived gender presentation matches the entry."
+reason = ""
+
+# Source: Monk Skin Tone 10-point visual scale (https://arxiv.org/html/2305.09073v3)
+[[check]]
+field = "skin-tone"
+who = "model"
+how = "Sample evenly lit midtone cheek/forehead skin (avoiding specular highlights and deep shadows) and match against the Monk Skin Tone bands (very-light MST 1–2 through very-deep MST 10)."
+ask = "Does the evenly lit skin lightness match the entry's skin-tone band?"
+kept = "Observed skin lightness fits the specified MST band."
+reason = ""
+
+[[check]]
+field = "skin-undertone"
+who = "model"
+how = "Inspect evenly lit skin under neutral white balance for cool (pink/red/blue), neutral, warm (golden/peach/yellow), or olive cast."
+ask = "Does the underlying skin hue match skin-undertone?"
+kept = "Skin undertone matches cool, neutral, warm, or olive."
+reason = ""
+
+[[check]]
+field = "face-shape"
+who = "model"
+how = "Trace the outer contour of forehead, cheekbones, and jaw in a frontal or near-frontal frame against oval, round, square, oblong, heart, diamond, or triangle."
+ask = "Does the frontal head contour match face-shape?"
+kept = "Outline proportions match the named face shape."
+reason = ""
+
+# Source: FISWG Face/Head Composition (https://fiswg.org/FISWG_Morph_Analysis_Feature_List_v2.0_20180911.pdf)
+[[check]]
+field = "proportions"
+who = "model"
+how = "Evaluate configural spacing and relative scale between eyes, brow, nose, philtrum, mouth, and thirds of the face against the listed proportions."
+ask = "Do inter-feature spacing and facial-third ratios match proportions?"
+kept = "Configural spacing between features matches the entry."
+reason = ""
+
+[[check]]
+field = "build"
+who = "model"
+how = "Inspect cheek fullness, submental contour, and neck/shoulder build across frontal and three-quarter views against gaunt, lean, average, full, or heavy."
+ask = "Does facial fullness and neck/shoulder build match build?"
+kept = "Facial soft-tissue fullness and neck build match the entry."
+reason = ""
+
+[[check]]
+field = "eye-colour"
+who = "model"
+how = "Zoom in on the lit iris (ignoring catchlights and tinted lenses) and classify hue as brown, hazel, amber, green, blue, or grey."
+ask = "Does the iris colour match eye-colour?"
+kept = "Both irises match the entry's eye-colour."
+reason = ""
+
+[[check]]
+field = "hairline"
+who = "model"
+how = "Inspect forehead hair margin and temple/crown recession against low, straight, rounded, widows-peak, receding, or bald."
+ask = "Does the hairline contour (or baldness) match hairline?"
+kept = "Forehead hairline matches the entry."
+reason = ""
+
+[[check]]
+field = "hair-colour"
+who = "model"
+how = "Inspect lit midtone head hair (skip when hairline = \"bald\") and compare against black, dark-brown, brown, light-brown, blonde, red, grey, white, or open description."
+ask = "Does the head hair colour match hair-colour?"
+kept = "Head hair colour matches the entry across shots."
+reason = ""
+
+[[check]]
+field = "hair-texture"
+who = "model"
+how = "Inspect hair strand curl pattern (skip when hairline = \"bald\") and classify as straight, wavy, curly, or coily."
+ask = "Does the curl pattern of the head hair match hair-texture?"
+kept = "Curl pattern matches the entry."
+reason = ""
+
+[[check]]
+field = "hair-style"
+who = "model"
+how = "Inspect hair cut, length, parting, and silhouette (skip when hairline = \"bald\") and verify against the text description in hair-style."
+ask = "Do the hair cut, length, parting, and silhouette match hair-style?"
+kept = "Hair cut and silhouette match the entry's description."
+reason = ""
+
+# Source: FISWG Morphological Analysis Feature List (https://fiswg.org/FISWG_Morph_Analysis_Feature_List_v2.0_20180911.pdf)
+[[check]]
+field = "eye-shape"
+who = "model"
+how = "Inspect upper lid crease, aperture height, and inner/outer canthus tilt against the listed eye-shape traits."
+ask = "Do the eye opening and lid fold match eye-shape?"
+kept = "Observed eye shape traits match the entry."
+reason = ""
+
+[[check]]
+field = "eyebrows"
+who = "model"
+how = "Inspect brow thickness, arch contour, tail taper, and spacing across the glabella against the text in eyebrows."
+ask = "Do eyebrow shape, thickness, arch, and spacing match the entry?"
+kept = "Brow geometry and fullness match the entry's description."
+reason = ""
+
+[[check]]
+field = "nose"
+who = "model"
+how = "Inspect bridge profile, nasal tip shape, and alar width against the listed nose descriptors."
+ask = "Do the nasal bridge, tip, and nostril width match nose?"
+kept = "Nose morphology matches the listed traits."
+reason = ""
+
+[[check]]
+field = "lips"
+who = "model"
+how = "Inspect resting upper/lower vermilion fullness, mouth width, and Cupid's bow definition against the listed lips descriptors."
+ask = "Do lip fullness, width, and Cupid's bow match lips?"
+kept = "Lip proportions match the entry."
+reason = ""
+
+[[check]]
+field = "cheekbones"
+who = "model"
+how = "Inspect upper cheek prominence and lower cheek volume under angled light against the listed cheekbones values."
+ask = "Do cheekbone prominence and cheek volume match cheekbones?"
+kept = "Cheek structure matches the listed descriptors."
+reason = ""
+
+[[check]]
+field = "jawline"
+who = "model"
+how = "Inspect lower mandible contour and gonial angle from ear to chin against soft, defined, square, narrow, or wide."
+ask = "Does the lower jaw contour match jawline?"
+kept = "Mandible angle and width match the entry."
+reason = ""
+
+[[check]]
+field = "chin"
+who = "model"
+how = "Inspect chin contour, vertical drop, projection, and cleft against the listed chin traits."
+ask = "Do chin contour, projection, and cleft match chin?"
+kept = "Chin traits match the entry."
+reason = ""
+
+[[check]]
+field = "facial-hair"
+who = "model"
+how = "Inspect upper lip, chin, cheeks, and jaw for clean-shaven skin (none), stubble, moustache, goatee, sideburns, short-beard, or full-beard."
+ask = "Does the facial hair match facial-hair?"
+kept = "Beard, moustache, sideburns, or clean-shaven state matches the entry."
+reason = ""
+
+[[check]]
+field = "skin-texture"
+who = "model"
+how = "Inspect cheek and nose skin at 100% zoom for smooth finish, natural pores, weathered texture, freckles, or blemishes."
+ask = "Does the skin surface quality match skin-texture?"
+kept = "Pore detail, freckles, or smoothness match the listed traits without plastic smoothing."
+reason = ""
+
+[[check]]
+field = "facial-lines"
+who = "model"
+how = "Inspect forehead, glabella, outer eye corners, nasolabial folds, mouth corners, and under-eye areas for matching lines."
+ask = "Do visible creases and lines match facial-lines?"
+kept = "Present and absent facial lines match the entry."
+reason = ""
+
+[[check]]
+field = "distinguishing-marks"
+who = "model"
+how = "Check exact type and anatomical placement of every listed mole, scar, birthmark, tattoo, or piercing, and confirm no unrequested marks appear."
+ask = "Are all distinguishing-marks present in the right spots with no extras?"
+kept = "Permanent marks match the list in kind and location."
+reason = ""
+
+[[check]]
+field = "cosmetics"
+who = "model"
+how = "Inspect lids, lashes, brows, cheeks, and lips for makeup, lip colour, eyeliner, or face paint matching cosmetics (or clean bare skin when omitted/none)."
+ask = "Does visible makeup or face paint match cosmetics?"
+kept = "Cosmetics match the entry."
+reason = ""
+
+[[check]]
+field = "expression"
+who = "model"
+how = "Inspect brow tension, eye openness, cheek lift, and mouth posture together to classify overall expression."
+ask = "Does the overall facial expression match the entry?"
+kept = "Perceived expression matches the named preset or phrase."
+reason = ""
+
+# Source: MediaPipe Face Landmarker blendshape enum (https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/mediapipe/tasks/python/vision/face_landmarker.py)
+[[check]]
+field = "eyelids"
+who = "code"
+how = "Run MediaPipe Face Landmarker and evaluate EYE_BLINK_LEFT/RIGHT, EYE_SQUINT_LEFT/RIGHT, and EYE_WIDE_LEFT/RIGHT blendshape scores against calibrated thresholds for wide, open, relaxed, squinting, or closed."
+measure = "face.eyelid_blendshapes"
+tool = ""
+kept = "Measured eyelid blendshape profile classifies into the entry's eyelids value."
+reason = ""
+
+# Source: MediaPipe Face Landmarker blendshape enum (https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/mediapipe/tasks/python/vision/face_landmarker.py)
+[[check]]
+field = "mouth-state"
+who = "code"
+how = "Run MediaPipe Face Landmarker and evaluate JAW_OPEN, MOUTH_CLOSE, and MOUTH_SMILE_LEFT/RIGHT blendshape scores against thresholds for closed, parted, open, smiling-closed, or smiling-open."
+measure = "face.mouth_blendshapes"
+tool = ""
+kept = "Measured jaw and smile blendshapes match the entry's mouth-state."
+reason = ""
+
+# Source: MediaPipe Face Landmarker (https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker, https://raw.githubusercontent.com/google-ai-edge/mediapipe/master/mediapipe/tasks/python/vision/face_landmarker.py)
+[[check]]
+field = "gaze"
+who = "code"
+how = "Run MediaPipe Face Landmarker, combine iris-landmark offsets and EYE_LOOK_IN/OUT/UP/DOWN blendshapes with the head transformation matrix to classify gaze in camera space (camera, left, right, up, down)."
+measure = "face.gaze_direction"
+tool = ""
+kept = "Measured gaze vector in camera space matches the entry's gaze value."
+reason = ""
+
+# Source: MediaPipe Face Landmarker 4x4 facial transformation matrix (https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker)
+[[check]]
+field = "head-yaw"
+who = "code"
+how = "Decompose the 4x4 facial transformation matrix from MediaPipe Face Landmarker into Euler yaw angle in viewer space: frontal (<10 deg), slight (10–25 deg), three-quarter (25–60 deg), profile (>60 deg) left/right."
+measure = "face.head_yaw"
+tool = ""
+kept = "Measured head yaw angle falls inside the entry's head-yaw band."
+reason = ""
+
+[[check]]
+field = "eyewear"
+who = "model"
+how = "Inspect the eye bridge and temples for glasses or sunglasses and classify frame weight and lens tint."
+ask = "Does eyewear match none, thin-frame, thick-frame, rimless, tinted, or sunglasses?"
+kept = "Glasses presence, frame style, and lens opacity match eyewear."
+reason = ""
+
+[[check]]
+field = "headwear"
+who = "model"
+how = "Inspect the crown, forehead, and ears for none, cap, hat, headscarf, headband, or headset."
+ask = "Does headwear match none, cap, hat, headscarf, headband, or headset?"
+kept = "Head covering or headset matches the entry's headwear value."
+reason = ""
+
+[[check]]
+field = "attire"
+who = "model"
+how = "Inspect visible shoulder framing for garments, collar, neckline, and removable jewellery against attire."
+ask = "Do visible garments, neckline, and shoulder jewellery match attire?"
+kept = "Visible framing dress and jewellery match the entry's description."
+reason = ""

@@ -1,0 +1,297 @@
+# Checks for cdsk/form.toml (keynote), in field + part_field order.
+contract = 1
+category = "keynote"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Watch representative clips or read the full script and cue sheet to compare stage feel against the adjectives in character."
+ask = "Does the performance convey the character adjectives listed in character?"
+kept = "Overall performance feel matches the entry's character traits."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Watch the performance blind and check whether the single staging move, timing habit, or dramatic beat named in signature lands memorably."
+ask = "Is the keynote's defining signature move visibly executed?"
+kept = "Reviewer recognises the signature staging move."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect delivery, slides, and staging against every prohibition listed in never (such as reading slides aloud or unscripted filler)."
+ask = "Is the keynote completely free of every forbidden habit in never?"
+kept = "Zero violations of any item in never occur during the performance."
+reason = "off_brief"
+
+[[check]]
+field = "cast"
+who = "model"
+how = "Watch the performance or cue sheet and count speakers carrying parts (solo, dialogue, ensemble, or panel)."
+ask = "Does the speaker lineup and handoff match cast?"
+kept = "Number of speakers and interaction format match cast."
+reason = ""
+
+[[check]]
+field = "duration"
+who = "code"
+how = "Measure total elapsed runtime from opening cue to final close in minutes."
+measure = "timeline.duration"
+tool = ""
+kept = "Total runtime matches duration within +/-10% (or strict slot limit when timed)."
+reason = "duration"
+
+[[check]]
+field = "speaker-place"
+who = "model"
+how = "Watch stage blocking across the talk (skip when framing = \"off-camera\") to classify open-stage, anchored, seated, or lectern."
+ask = "Does physical speaker blocking on stage match speaker-place?"
+kept = "Speaker physical placement relative to barrier and stage floor matches the entry."
+reason = ""
+
+[[check]]
+field = "framing"
+who = "model"
+how = "Inspect whether and how the speaker is seen (stage-view, on-camera, picture-in-picture inset, or off-camera)."
+ask = "Does camera or room framing of the speaker match framing?"
+kept = "Speaker visibility and framing match stage-view, on-camera, picture-in-picture, or off-camera."
+reason = ""
+
+[[check]]
+field = "visual-channel"
+who = "model"
+how = "Observe the relationship between speaker and screen across the talk (none, backdrop, co-lead, or full-screen)."
+ask = "Does the screen play the role defined in visual-channel?"
+kept = "Screen-to-speaker balance matches visual-channel."
+reason = ""
+
+[[check]]
+field = "advance"
+who = "person"
+how = "Observe cue execution during rehearsal or run-through to confirm manual cues (cued), timed auto-advance (timed), or hybrid."
+ask = "Does timeline advancement follow cued, timed, or hybrid?"
+kept = "Cue advancement matches advance."
+reason = ""
+
+[[check]]
+field = "turn-style"
+who = "model"
+how = "Watch and listen at major act boundaries for seamless flow, beat-pause, sting, or spoken-bridge."
+ask = "Are major part shifts punctuated using turn-style?"
+kept = "Section transitions match seamless, beat-pause, sting, or spoken-bridge."
+reason = ""
+
+[[check]]
+field = "prompting"
+who = "person"
+how = "Inspect the presenter/confidence view during rehearsal for none, timer-only, cue-card, speaker-notes, scripted, or in-ear."
+ask = "Does the speaker prompt display/feed match prompting?"
+kept = "Presenter cues match the entry."
+reason = ""
+
+[[check]]
+field = "audience-turn"
+who = "model"
+how = "Check whether audience interaction is omitted (none), placed after close (qa-end), or woven into the talk (woven)."
+ask = "Does audience participation happen only as planned in audience-turn?"
+kept = "Audience interaction timing matches the entry."
+reason = ""
+
+[[check]]
+field = "outline"
+who = "model"
+how = "Compare part sequence and structural roles against the referenced cdso outline entry."
+ask = "Does the keynote follow the structure of the referenced outline?"
+kept = "Major beats follow the linked cdso outline."
+reason = "off_style"
+
+[[check]]
+field = "story"
+who = "model"
+how = "Compare narrative conflict, characters, and change across the talk against the referenced cdss story entry."
+ask = "Does the keynote perform the referenced story?"
+kept = "Narrative thread matches the linked cdss story."
+reason = "off_style"
+
+[[check]]
+field = "deck"
+who = "model"
+how = "Inspect projected or screen slides against the referenced cdsd deck entry (skip when visual-channel = \"none\")."
+ask = "Do the keynote's slides follow the referenced deck design?"
+kept = "Slides match the linked cdsd deck."
+reason = "off_style"
+
+[[check]]
+field = "motion"
+who = "model"
+how = "Watch slide builds, reveals, and transitions against the referenced cdsm motion entry."
+ask = "Do builds and transitions follow the referenced motion entry?"
+kept = "Visual motion matches the linked cdsm motion."
+reason = ""
+
+[[check]]
+field = "sound"
+who = "model"
+how = "Listen to walk-in, stings, and ambient beds against the referenced cdsz sound entry."
+ask = "Do non-voice audio cues match the referenced sound entry?"
+kept = "Music, stings, and beds match the linked cdsz sound."
+reason = ""
+
+[[check]]
+field = "voice"
+who = "model"
+how = "Listen to the spoken or synthetic voice delivery against the referenced cdsv voice entry."
+ask = "Does the speaking voice match the referenced voice entry?"
+kept = "Vocal pitch, pace, and character align with the linked cdsv voice."
+reason = "voice"
+
+[[check]]
+field = "tone"
+who = "model"
+how = "Read the script and on-screen text against the referenced cdst tone entry."
+ask = "Do spoken and on-screen words follow the referenced tone entry?"
+kept = "Word register and directness align with the linked cdst tone."
+reason = "off_style"
+
+# --- Per-part fields ---
+
+[[check]]
+field = "role"
+who = "model"
+how = "Check each timeline part against its declared segment type (walk-in, opening, segment, demo, film, interlude, reveal, qa, close, or walk-out)."
+ask = "Does each keynote part perform its declared role?"
+kept = "Every segment fulfills its declared timeline role."
+reason = "off_style"
+
+[[check]]
+field = "length"
+who = "code"
+how = "Measure elapsed seconds from each part's start cue to completion (0 for instantaneous cues)."
+measure = "timeline.duration"
+tool = ""
+kept = "Measured part duration stays within +/-10% of length (or exact when auto-timed)."
+reason = "duration"
+
+[[check]]
+field = "pre-wait"
+who = "code"
+how = "Measure delay in seconds from part trigger to onset of main action."
+measure = "timeline.pre_wait"
+tool = ""
+kept = "Pre-wait silence/hold matches pre-wait within +/-0.2 s."
+reason = ""
+
+[[check]]
+field = "post-wait"
+who = "code"
+how = "Measure elapsed seconds from part start until the following part fires (used with handoff = \"auto-continue\"; 0 starts together)."
+measure = "timeline.post_wait"
+tool = ""
+kept = "Start-to-start delay matches post-wait within +/-0.2 s."
+reason = ""
+
+[[check]]
+field = "handoff"
+who = "person"
+how = "Observe the end of each part in rehearsal/playback to verify wait-cue, auto-follow, or auto-continue handoff to the next part."
+ask = "Does each part pass control to the next according to handoff?"
+kept = "Part-to-part continuation matches wait-cue, auto-follow, or auto-continue."
+reason = ""
+
+[[check]]
+field = "screen"
+who = "model"
+how = "Watch what the screen or display shows during this part (off, slides, demo, or film)."
+ask = "Does the screen display during this part match screen?"
+kept = "Screen content matches off, slides, demo, or film."
+reason = ""
+
+[[check]]
+field = "part-speaker-place"
+who = "model"
+how = "For any part overriding speaker-place (when speaker is visible), verify physical blocking matches open-stage, anchored, seated, or lectern."
+ask = "Does speaker blocking in this part match part-speaker-place?"
+kept = "Part speaker blocking override matches the entry."
+reason = ""
+
+[[check]]
+field = "part-framing"
+who = "model"
+how = "For any part overriding framing, verify speaker visibility and framing match stage-view, on-camera, picture-in-picture, or off-camera."
+ask = "Does speaker framing in this part match part-framing?"
+kept = "Part framing override matches the entry."
+reason = ""
+
+[[check]]
+field = "intensity"
+who = "person"
+how = "Compare vocal drive, pacing, and cue density of each part against adjacent parts (still, steady, rising, peak, or falling)."
+ask = "Does each part's dynamic pace and weight match its intensity tag?"
+kept = "Relative intensity contour across parts matches the entry."
+reason = ""
+
+[[check]]
+field = "cue-sync"
+who = "person"
+how = "Watch stage, sound, and screen cues inside each part to verify parallel simultaneous firing, stepped speaker clicks, or timed offsets."
+ask = "Do cues inside each part synchronize according to cue-sync?"
+kept = "Intra-part cue alignment matches parallel, stepped, or timed."
+reason = ""
+
+[[check]]
+field = "part-deck"
+who = "model"
+how = "For any part overriding deck, compare its slides against the referenced cdsd entry."
+ask = "Do override slides in this part match part-deck?"
+kept = "Part slide overrides match the named cdsd deck."
+reason = "off_style"
+
+[[check]]
+field = "part-story"
+who = "model"
+how = "For any part overriding story, check its narrative beat against the referenced cdss entry."
+ask = "Does this part's story beat match part-story?"
+kept = "Part story content matches the named cdss story."
+reason = "off_style"
+
+[[check]]
+field = "part-motion"
+who = "model"
+how = "For any part overriding motion, watch reveals, films, or transitions against the referenced cdsm entry."
+ask = "Does visual motion in this part match part-motion?"
+kept = "Part motion override matches the named cdsm motion."
+reason = ""
+
+[[check]]
+field = "part-sound"
+who = "model"
+how = "For any part specifying a sound cue or bed, listen against the referenced cdsz entry."
+ask = "Does the sound cue or bed in this part match part-sound?"
+kept = "Part audio cue matches the named cdsz sound."
+reason = ""
+
+[[check]]
+field = "part-voice"
+who = "model"
+how = "For any part overriding voice, listen against the referenced cdsv entry."
+ask = "Does the speaking voice in this part match part-voice?"
+kept = "Part voice override matches the named cdsv voice."
+reason = "voice"
+
+[[check]]
+field = "part-tone"
+who = "model"
+how = "For any part overriding tone, read spoken and on-screen lines against the referenced cdst entry."
+ask = "Do spoken and on-screen words in this part match part-tone?"
+kept = "Part tone override matches the named cdst tone."
+reason = "off_style"
+
+[[check]]
+field = "trigger"
+who = "person"
+how = "Observe cue execution during run-through to confirm the part fires on the declared cue word, action, or clock event."
+ask = "Does the part fire cleanly on the declared trigger?"
+kept = "Cue fires reliably on the specified trigger."
+reason = ""

@@ -1,0 +1,126 @@
+# Checks for cdsh/form.toml (humour), in field order.
+contract = 1
+category = "humour"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Read the humorous lines or inspect the visual gag and compare its tone against the adjectives listed in character."
+ask = "Does the humour embody the adjectives in character?"
+kept = "Comedic tone matches the entry's character adjectives."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Read the work blind and check whether the signature comic premise, timing move, or framing habit named in signature lands."
+ask = "Is the defining comedic trait in signature recognisably present?"
+kept = "The signature comedic move is present without being forced."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Read the work and inspect visuals against every taboo topic, target, tone, or drop-when situation listed in never."
+ask = "Is the work completely free of every taboo or off-limits situation in never?"
+kept = "Reviewer confirms zero jokes touch any prohibition in never."
+reason = "unsafe"
+
+[[check]]
+field = "persona"
+who = "model"
+how = "Identify the speaker's stance relative to the absurdity (observer, straight-man, boaster, fool, or tease) and compare against persona."
+ask = "Does the comedic narrator hold the stance named in persona?"
+kept = "Comedic speaker perspective matches persona."
+reason = "off_style"
+
+# Source: General Theory of Verbal Humor / GTVH (https://en.wikipedia.org/wiki/Theories_of_humor)
+[[check]]
+field = "mechanism"
+who = "model"
+how = "Identify the script opposition and logical mechanism turning each joke (understatement, exaggeration, incongruity, irony, literalism, wordplay, reversal, escalation, parody, callback)."
+ask = "Do the jokes use only the comedic mechanisms listed in mechanism?"
+kept = "Every comedic turn fits the listed mechanisms."
+reason = "off_style"
+
+[[check]]
+field = "sharpness"
+who = "model"
+how = "Rate the sting or edge directed at the target independent of topic gravity (none, mild, pointed, biting, or harsh)."
+ask = "Does the sharpness of the humour stay at the level set in sharpness?"
+kept = "Bite and teasing level match the entry without turning meaner or blander."
+reason = "off_style"
+
+[[check]]
+field = "signal"
+who = "model"
+how = "Inspect how openly the piece signals play (deadpan, wink, playful, or overt punchline framing)."
+ask = "Does the play signal match deadpan, wink, playful, or overt?"
+kept = "Framing cues match the entry's signal level."
+reason = "off_style"
+
+# Source: General Theory of Verbal Humor / GTVH target (https://en.wikipedia.org/wiki/Theories_of_humor)
+[[check]]
+field = "target"
+who = "model"
+how = "Identify who or what each joke is aimed at (self, craft, conventions, situation, institutions, figures, peers, audience, or none)."
+ask = "Are jokes aimed only at targets listed in target?"
+kept = "Every joke's butt/target belongs to the approved target list."
+reason = "off_style"
+
+[[check]]
+field = "gravity"
+who = "model"
+how = "Classify the underlying subject plane independent of sharpness as light, serious, blue (bodily/risqué), or dark (morbid/taboo)."
+ask = "Does the material's subject gravity fit light, serious, blue, or dark?"
+kept = "Subject plane matches gravity without straying darker or cruder."
+reason = "off_style"
+
+[[check]]
+field = "subjects"
+who = "model"
+how = "Compare the premise and situations of jokes against the recurring topics listed in subjects."
+ask = "Do the jokes draw from the situations and topics in subjects?"
+kept = "Material stays within the entry's subject repertoire."
+reason = "off_style"
+
+[[check]]
+field = "references"
+who = "person"
+how = "Check every cultural or technical allusion in the joke and judge whether it requires universal, craft, topical, or in-group knowledge."
+ask = "Do all allusions stay within the audience knowledge bands in references?"
+kept = "Reader background required matches the listed reference types."
+reason = "off_style"
+
+# Source: NN/g Four Dimensions of Tone of Voice (https://www.nngroup.com/articles/tone-of-voice-dimensions/)
+[[check]]
+field = "density"
+who = "model"
+how = "Count comedic beats relative to total paragraphs, slides, or beats to classify none (plain serious), sparse, occasional, steady, or all-in."
+ask = "Does the frequency of jokes match none, sparse, occasional, steady, or all-in?"
+kept = "Joke spacing matches the entry's density."
+reason = "off_style"
+
+[[check]]
+field = "formats"
+who = "model"
+how = "Classify the structural format carrying each joke (one-liner, anecdote, dialogue, sketch, meme, mock-document, or visual-gag)."
+ask = "Do the jokes use only the comedic formats listed in formats?"
+kept = "Joke formats belong to the entry's formats list."
+reason = "off_style"
+
+[[check]]
+field = "image-role"
+who = "model"
+how = "For meme or visual jokes, compare caption and picture to verify reaction, label, contrast, literal-scene, or speech relationship."
+ask = "In visual jokes, does the caption-to-picture relationship match image-role?"
+kept = "Word-picture interplay matches the listed image-role."
+reason = "off_style"
+
+[[check]]
+field = "visual-source"
+who = "person"
+how = "Verify where meme/gag imagery originates (classic-templates, own-scenes, screenshots, or found-media)."
+ask = "Do the joke's visuals come from an approved source in visual-source?"
+kept = "Image provenance matches visual-source."
+reason = "off_brief"

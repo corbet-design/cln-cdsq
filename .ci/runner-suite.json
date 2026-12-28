@@ -1,0 +1,6 @@
+{
+  "jobs": {
+    "checks": "python3 -I .ci/checks_check.py",
+    "findings": "python3 -I .ci/findings_check.py"
+  }
+}

@@ -1,0 +1,217 @@
+# Checks for cdsz/form.toml (sound), in field order.
+contract = 1
+category = "sound"
+
+# Source: ITU-R BS.1770 / EBU R 128 matched playback loudness (https://www.itu.int/rec/R-REC-BS.1770/en)
+[[check]]
+field = "character"
+who = "person"
+how = "Listen blind to the full clip (or 10–15 s excerpt) at matched loudness and compare against the adjectives in character, strongest first."
+ask = "Does the sound embody the adjectives listed in character?"
+kept = "The blind listener judges that the sound conveys the listed character traits."
+reason = ""
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Listen blind alongside other clips of the same kind and check whether the single timbral bite, rhythm, or cue named in signature stands out."
+ask = "Is the defining signature trait clearly audible in the sound?"
+kept = "Listener recognises the signature sonic trait."
+reason = ""
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect instruments, timbre, rhythm, and effects against every banned sound or cliché listed in never."
+ask = "Is the audio completely free of every forbidden instrument, cliché, or effect in never?"
+kept = "Zero violations of any item in never appear in the audio."
+reason = "off_brief"
+
+[[check]]
+field = "kind"
+who = "model"
+how = "Analyze the full clip's structure and length to classify its functional role (music, bed, stinger, logo, effect, ui, or ambience)."
+ask = "Does this sound clearly serve the role named in kind?"
+kept = "Functional audio role matches kind."
+reason = ""
+
+[[check]]
+field = "genre"
+who = "model"
+how = "Listen to instrumentation, harmony, and rhythm (skip for non-musical effects and ambience) and compare against the genre tags in genre, primary first."
+ask = "Does the musical style match the tags listed in genre?"
+kept = "Perceived musical genre matches the entry's genre list."
+reason = ""
+
+[[check]]
+field = "sources"
+who = "model"
+how = "Listen and inspect spectral/harmonic cues to identify instruments, physical objects, or synth voices against sources."
+ask = "Are the described instruments, objects, or synth sources present in the audio?"
+kept = "Heard sound sources match the listed palette without stray instruments."
+reason = ""
+
+[[check]]
+field = "origin"
+who = "model"
+how = "Evaluate transients, decay, and harmonic character to classify acoustic, electronic, or hybrid sound production."
+ask = "Does the sound's production character match acoustic, electronic, or hybrid?"
+kept = "Perceived source origin agrees with the entry."
+reason = ""
+
+[[check]]
+field = "era"
+who = "model"
+how = "Listen to recording fidelity, harmonic saturation, synth/drum timbre, and mix space to judge whether the production era matches era."
+ask = "Does the recording and production aesthetic match the era named in the entry?"
+kept = "Sonic production aesthetic fits the entry's era."
+reason = ""
+
+# Source: AudioCommons Timbral Models (https://raw.githubusercontent.com/AudioCommons/timbral_models/master/README.md)
+[[check]]
+field = "timbre"
+who = "model"
+how = "Evaluate spectral tone colour and transient character at matched playback level (AudioCommons models cover warmth, brightness, hardness, roughness, and depth; evaluate dark, soft, and smooth alongside them)."
+ask = "Does the tonal colour of the sound match the timbre traits in the entry?"
+kept = "Spectral balance and texture match all listed timbre descriptors."
+reason = ""
+
+# Source: Schema.org AudioObject duration (https://schema.org/AudioObject)
+[[check]]
+field = "duration"
+who = "code"
+how = "Read audio sample count and sample rate and compute duration in seconds."
+measure = "audio.duration"
+tool = ""
+kept = "Measured duration in seconds lies inside the entry's [min, max] range."
+reason = "duration"
+
+# Source: ADSR envelope stages (https://en.wikipedia.org/wiki/Envelope_(music))
+[[check]]
+field = "attack"
+who = "model"
+how = "Inspect the onset envelope over the first 1–2 seconds to classify immediate, gentle, or gradual swell entry."
+ask = "Does the sound enter from silence with the attack shape named in attack?"
+kept = "Onset shape matches immediate, gentle, or swell."
+reason = ""
+
+# Source: ADSR envelope release / seamless loop (https://en.wikipedia.org/wiki/Envelope_(music))
+[[check]]
+field = "release"
+who = "model"
+how = "Inspect the tail (and loop boundary if release = \"loop\") to verify clean-stop, ring-out, fade-out, or seamless click-free loop."
+ask = "Does the sound finish (or loop seamlessly) as specified by release?"
+kept = "Tail decay or loop seam matches the entry without abrupt cutoffs or clicks."
+reason = ""
+
+[[check]]
+field = "contour"
+who = "model"
+how = "Track overall pitch trajectory across the cue, stinger, logo, or UI sound to classify steady, rising, falling, or arch."
+ask = "Does the overall pitch movement match contour?"
+kept = "Pitch trajectory over time matches steady, rising, falling, or arch."
+reason = ""
+
+[[check]]
+field = "density"
+who = "model"
+how = "Evaluate arrangement busyness and open critical bands across the busiest section (sparse, moderate, or dense)."
+ask = "Does the arrangement's busyness match sparse, moderate, or dense?"
+kept = "Layer count and open space fit the entry's density value."
+reason = ""
+
+# Source: Audible spectrum frequency bands (https://en.wikipedia.org/wiki/Audio_frequency)
+[[check]]
+field = "register"
+who = "code"
+how = "Compute FFT power spectrum across sub (<80 Hz), low (80–250 Hz), mid (250–4000 Hz), and high (>4000 Hz) bands and rank dominant bands."
+measure = "audio.register"
+tool = ""
+kept = "Dominant spectral energy bands match those listed in register."
+reason = ""
+
+[[check]]
+field = "tempo"
+who = "code"
+how = "Compute onset strength envelope and autocorrelation / beat tracker to estimate pulse speed in quarter-note BPM."
+measure = "audio.tempo_bpm"
+tool = ""
+kept = "Measured BPM stays within +/-3% of the entry's tempo."
+reason = ""
+
+[[check]]
+field = "meter"
+who = "model"
+how = "Count beats per bar and accent pattern (e.g. 4/4, 3/4, 6/8, or unmetered free time) across at least four bars."
+ask = "Does the rhythmic grouping match the entry's meter?"
+kept = "Counted beats and accents match the specified time signature."
+reason = ""
+
+[[check]]
+field = "groove"
+who = "person"
+how = "Listen to micro-timing, swing, and off-beat accents across four or more bars to distinguish straight, swung, syncopated, driving, or unpulsed feel."
+ask = "Does the rhythmic subdivision feel match groove?"
+kept = "Heard micro-timing and accent placement match the groove value."
+reason = ""
+
+[[check]]
+field = "key"
+who = "code"
+how = "Compute a 12-bin chromagram across the harmonic track and correlate against major/minor/modal pitch-class templates (or verify flat chroma / non-tonality when atonal)."
+measure = "audio.key"
+tool = ""
+kept = "Estimated tonal centre and mode match the entry's key."
+reason = ""
+
+[[check]]
+field = "vocals"
+who = "model"
+how = "Listen across the full track for singing, humming, oohs, lead lyrics, or choir layers (none, wordless, lead, or choir)."
+ask = "Does the presence or absence of vocals match vocals?"
+kept = "Vocal presence matches none, wordless, lead, or choir."
+reason = ""
+
+[[check]]
+field = "space"
+who = "model"
+how = "Evaluate early reflections and RT60 decay tails to classify dry, intimate, hall, vast, or outdoor acoustic space."
+ask = "Does the room size and reverb tail match space?"
+kept = "Early reflections and reverb decay fit the specified space."
+reason = ""
+
+[[check]]
+field = "stereo-width"
+who = "code"
+how = "Compute inter-channel L/R correlation and side-to-mid energy ratio (M = (L+R)/2, S = (L-R)/2): mono (~0 S energy), focused, or wide."
+measure = "audio.stereo_width"
+tool = ""
+kept = "Measured stereo spread matches mono, focused, or wide."
+reason = ""
+
+[[check]]
+field = "distance"
+who = "person"
+how = "Listen to direct-to-reverberant ratio and high-frequency presence to judge close, mid, or far placement."
+ask = "Does the perceived closeness to the listener match close, mid, or far?"
+kept = "Perceived source distance matches the entry."
+reason = ""
+
+# Source: EBU R 128 / ITU-R BS.1770 integrated loudness (https://www.itu.int/rec/R-REC-BS.1770/en)
+[[check]]
+field = "loudness"
+who = "code"
+how = "Run ITU-R BS.1770 / EBU R 128 gated integrated loudness metering (requires duration >= 400 ms)."
+measure = "audio.loudness"
+tool = ""
+kept = "Measured integratedLufs is within +/-0.5 LU of the entry's LUFS target."
+reason = "loudness"
+
+# Source: EBU R 128 Loudness Range / Crest factor (https://en.wikipedia.org/wiki/EBU_R_128, https://en.wikipedia.org/wiki/Crest_factor)
+[[check]]
+field = "dynamics"
+who = "model"
+how = "Listen to loudness contrast between quiet passages and peaks across multi-second or musical clips to classify flat (heavily levelled), controlled (moderate), or wide (natural contrast)."
+ask = "Does the dynamic contrast between quiet passages and peaks match dynamics?"
+kept = "Perceived dynamic range fits flat, controlled, or wide."
+reason = ""

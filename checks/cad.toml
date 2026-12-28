@@ -1,0 +1,187 @@
+# Checks for cdsc/form.toml (cad), in field order.
+contract = 1
+category = "cad"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Evaluate rendered views of the CAD part against the listed character adjectives, strongest first."
+ask = "Do the overall form, proportions, and finish evoke the adjectives in character?"
+kept = "Rendered form aligns with the entry's character adjectives."
+reason = ""
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Inspect physical prototype or full 360-degree renders blind for the single visual or tactile trait named in signature that makes this physical language recognisable."
+ask = "Is the defining trait in signature clearly present on the design?"
+kept = "The signature physical cue is unmistakably expressed."
+reason = ""
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect geometry, surfaces, seams, and renders against every prohibition listed in never."
+ask = "Is the design completely free of every forbidden trait or feature in never?"
+kept = "Zero banned traits from never appear in the model or render."
+reason = "off_brief"
+
+[[check]]
+field = "silhouette"
+who = "model"
+how = "Inspect orthographic front, side, and 3/4 views for overall macro-form and massing posture."
+ask = "Does the macro-form and massing match silhouette?"
+kept = "Overall silhouette matches the entry."
+reason = ""
+
+[[check]]
+field = "edge-treatment"
+who = "model"
+how = "Inspect exposed outer edges in rendered views and cross-sections for sharp, chamfer, fillet, eased, or mixed treatment."
+ask = "Are exposed outer edges shaped according to edge-treatment?"
+kept = "Outer edge profile matches the entry."
+reason = ""
+
+[[check]]
+field = "edge-size"
+who = "code"
+how = "Measure chamfer width or fillet radius in mm along exposed outer edges in the BREP/STEP solid."
+measure = "geometry.edge_size"
+tool = ""
+kept = "Outer chamfer or fillet dimension matches edge-size within +/-0.1 mm."
+reason = ""
+
+[[check]]
+field = "structure"
+who = "model"
+how = "Inspect cross-sections of the CAD model to classify internal volume as solid, shelled, sheet, ribbed, or lattice."
+ask = "Is internal stiffness built using the structure pattern named in the entry?"
+kept = "Internal cross-section matches solid, shelled, sheet, ribbed, or lattice."
+reason = ""
+
+[[check]]
+field = "seam-treatment"
+who = "model"
+how = "Inspect mating boundaries in the assembled CAD model or prototype for flush, stepped, reveal-groove, or overlapped seams."
+ask = "Do mating part boundaries meet with the seam-treatment in the entry?"
+kept = "Assembly split lines match the entry."
+reason = ""
+
+[[check]]
+field = "wall-thickness"
+who = "code"
+how = "Run ray-cast or SDF wall-thickness analysis across structural shell faces in the mesh/BREP and check nominal and minimum thickness in mm."
+measure = "geometry.wall_thickness"
+tool = ""
+kept = "Structural wall thickness matches wall-thickness (without thin weak spots below tolerance)."
+reason = ""
+
+[[check]]
+field = "material"
+who = "person"
+how = "Inspect the physical part, build spec, or 3MF material metadata against the primary structural material named in material."
+ask = "Is the part specified or fabricated in the material named in material?"
+kept = "Material specification or physical stock matches material."
+reason = ""
+
+[[check]]
+field = "finish"
+who = "person"
+how = "Examine exposed surfaces in raking light (or finish notes on the model) to confirm the listed surface treatments in order."
+ask = "Do exposed faces show the surface treatments listed in finish?"
+kept = "Surface texture and coating match finish."
+reason = ""
+
+# Source: glTF 2.0 pbrMetallicRoughness (https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
+[[check]]
+field = "roughness"
+who = "code"
+how = "Read pbrMetallicRoughness.roughnessFactor from the exported glTF/GLB material definitions across primary surfaces."
+measure = "material.roughness"
+tool = ""
+kept = "Material roughnessFactor matches roughness within +/-0.05."
+reason = ""
+
+# Source: CIELAB Delta E perceptual colour distance (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "colour"
+who = "code"
+how = "Read glTF baseColorFactor or material sRGB colour (skip when omitted for unpainted stock) and compare against colour."
+measure = "colour.srgb"
+tool = ""
+kept = "Body or surface colour matches the entry's hex colour."
+reason = "palette"
+
+[[check]]
+field = "opacity"
+who = "model"
+how = "Inspect glTF alphaMode and rendered light transmission through the part body (opaque, translucent, or transparent)."
+ask = "Does light transmission through the part match opacity?"
+kept = "Opacity matches opaque, translucent, or transparent."
+reason = ""
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare part colour palette and surface polarity against the referenced cdsl look entry."
+ask = "Do the part's colours and surface tone follow the referenced look?"
+kept = "Visual colour styling matches the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "assembly"
+who = "person"
+how = "Inspect multi-part assemblies and assembly steps for monolithic, tool-free, fastened, or permanent construction."
+ask = "Do parts join and open according to assembly?"
+kept = "Assembly and servicing match the entry."
+reason = ""
+
+[[check]]
+field = "fasteners"
+who = "person"
+how = "Check joining features in the CAD model and bill of materials against the approved fastener list."
+ask = "Do all joining features use only hardware and integral joints listed in fasteners?"
+kept = "Joining features match fasteners."
+reason = ""
+
+[[check]]
+field = "fastener-visibility"
+who = "model"
+how = "Inspect primary exterior views of the assembled design to see whether fasteners are hidden, flush, or exposed."
+ask = "Does fastener visibility match hidden, flush, or exposed?"
+kept = "Fastener head placement matches the entry."
+reason = ""
+
+[[check]]
+field = "clearance"
+who = "code"
+how = "Measure signed surface-to-surface gap in mm between mating faces across assembled sub-parts in the CAD assembly."
+measure = "geometry.clearance"
+tool = ""
+kept = "Nominal mating gaps match clearance within +/-0.05 mm."
+reason = ""
+
+[[check]]
+field = "process"
+who = "person"
+how = "Review toolpath/build-orientation notes and geometry features for compatibility with the stated manufacturing process."
+ask = "Is the geometry manufacturable by the process named in process?"
+kept = "Part geometry respects the constraints of the specified process."
+reason = ""
+
+[[check]]
+field = "overhang-max"
+who = "code"
+how = "Compute face-normal angles relative to the vertical build axis across downward-facing surfaces in the mesh/BREP and take the steepest unsupported angle from vertical."
+measure = "geometry.overhang_angle"
+tool = ""
+kept = "No unsupported overhang exceeds overhang-max degrees from vertical."
+reason = ""
+
+[[check]]
+field = "marking-method"
+who = "model"
+how = "Inspect labels, logos, and markings on physical/rendered faces for none, debossed, embossed, engraved, printed, or label."
+ask = "Are surface marks formed using marking-method?"
+kept = "Physical marking method matches the entry."
+reason = ""

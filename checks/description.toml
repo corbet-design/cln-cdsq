@@ -1,0 +1,50 @@
+# Pre-review checks for trial candidates in cdse/trials/<category>/<name>/candidates/<letter>/ before a person sees them.
+contract = 1
+category = "description"
+
+# Schema and layout conformance (cds/docs/LAYOUT.md and <category>/form.toml).
+[[check]]
+field = "form"
+who = "code"
+how = "Validate entry.toml (contract = 1, non-empty about, valid state, plain names) and every example.toml (contract = 1, non-empty note, valid shows) against <category>/form.toml: every field id, type, numeric min/max, closed choice value, and ref category must match the form, with no unknown keys or invalid clear entries."
+measure = "description.form"
+tool = ""
+kept = "All TOML files parse, follow entry layout, and every set field and example reference conforms to the category's form.toml."
+reason = "off_brief"
+
+# Essence substance and agreement with finer fields (cds/docs/LAYOUT.md, cds/docs/LOOP.md).
+[[check]]
+field = "essence"
+who = "model"
+how = "Resolve the candidate (inheriting parent levels for sublevels or shared entries) and check that character, signature, and never each say something concrete rather than empty buzzwords, and that all finer fields, parts, words.md, and examples agree with that essence."
+ask = "Do character, signature, and never each state something concrete, and do all finer fields, words, and examples agree with them?"
+kept = "Essence says something concrete and every finer field, word note, and example supports it."
+reason = "off_style"
+
+# Cross-field, words.md, and examples internal consistency.
+[[check]]
+field = "consistency"
+who = "model"
+how = "Read entry.toml (fields, clear, parts), words.md, and all example.toml notes side by side. Check for incompatible field pairs (such as hairline = \"bald\" with hair-style, or high-key with dark shadows), words.md rules opposing set fields, or like = true examples whose notes contradict kept fields without overriding them via shows."
+ask = "Do the fields, parts, words, and examples agree without contradicting each other?"
+kept = "No field, word instruction, or example contradicts another part of the same candidate."
+reason = "off_style"
+
+# A real person behind a description is visible to whoever reviews it (cds/docs/CONCEPT.md).
+[[check]]
+field = "likeness"
+who = "model"
+how = "Inspect about, all text/list fields, words.md, and example notes and files for real people the candidate names or clearly emulates. If there is one, the about line must name that person, so that the editor sees it before choosing."
+ask = "Is this candidate either an original design, or does its about line name the real person it emulates?"
+kept = "No real person is emulated, or the about line names the one who is."
+reason = "likeness"
+
+# Blindness before review (cds/docs/LOOP.md §1–2).
+[[check]]
+field = "blinding"
+who = "code"
+how = "Scan candidates/<letter>/ (entry.toml, words.md, example.toml, and example files) for model names, writer names, or request IDs; verify provenance is isolated to made.toml."
+measure = "description.blinding"
+tool = ""
+kept = "No model name, writer identity, or request ID appears anywhere inside candidates/<letter>/."
+reason = "off_brief"

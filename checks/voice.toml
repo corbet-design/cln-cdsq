@@ -1,0 +1,170 @@
+# Checks for cdsv/form.toml (voice), in field order.
+contract = 1
+category = "voice"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Listen to a 10–15 s loudness-matched speech clip and evaluate vocal character against the adjectives listed in character, strongest first."
+ask = "Does the voice convey the vocal adjectives listed in character?"
+kept = "Perceived vocal character matches the entry's adjectives."
+reason = "voice"
+
+# Source: ITU-R BS.1770 / EBU R 128 matched loudness comparison (https://www.itu.int/rec/R-REC-BS.1770/en)
+[[check]]
+field = "signature"
+who = "person"
+how = "Listen blind alongside other voices of similar pitch and age at matched loudness and check whether the single vocal habit or deviation named in signature stands out."
+ask = "Is the defining vocal trait in signature clearly audible?"
+kept = "The blind listener recognises the signature trait across sentences."
+reason = "voice"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Check the spoken clip against every prohibition listed in never (such as uptalk, hard-sell hype, or strained sibilance)."
+ask = "Is the spoken delivery completely free of every forbidden habit in never?"
+kept = "Zero violations of any item in never occur in the clip."
+reason = "off_brief"
+
+# Source: BCP 47 / RFC 5646 language identification (https://www.rfc-editor.org/rfc/rfc5646.txt)
+[[check]]
+field = "languages"
+who = "model"
+how = "Transcribe the spoken clip with a speech recognizer and compare the detected language and regional variant against the primary BCP 47 tag and listed natural languages."
+ask = "Is the clip spoken naturally in the expected language and variant?"
+kept = "Recognized speech language and regional form match the entry's primary BCP 47 tag."
+reason = "language"
+
+# Source: W3C SSML 1.1 prosody/voice attributes (https://www.w3.org/TR/speech-synthesis11/)
+[[check]]
+field = "accent"
+who = "person"
+how = "Listen to a 10–15 s loudness-matched excerpt without seeing the entry or model name; compare vowel quality and rhoticity against the described accent or dialect."
+ask = "Does the speaker sound consistently like the described regional accent?"
+kept = "The blind listener identifies the described accent without noticing drift."
+reason = "language"
+
+[[check]]
+field = "gender"
+who = "model"
+how = "Listen to a clean 5–10 s neutral sentence and classify perceived vocal gender (female, male, or neutral)."
+ask = "Does the perceived vocal gender match the entry?"
+kept = "Classification matches the entry's gender value."
+reason = "voice"
+
+[[check]]
+field = "age"
+who = "model"
+how = "Listen to a loudness-matched 10 s clip and estimate perceived vocal maturity in years against age."
+ask = "Does the perceived vocal maturity fit the described age?"
+kept = "Perceived age band matches the entry within roughly a decade."
+reason = "voice"
+
+# Source: Praat Manual: Sound: To Pitch... (https://www.fon.hum.uva.nl/praat/manual/Sound__To_Pitch___.html; bounds from cdsv/form.toml)
+[[check]]
+field = "pitch"
+who = "code"
+how = "Extract voiced fundamental frequency F0 frames via autocorrelation pitch tracking (Praat default 75–600 Hz, widened to cdsv/form.toml's 50–500 Hz bounds), discard unvoiced frames, and take the median F0 in Hz."
+measure = "speech.pitch_hz"
+tool = ""
+kept = "Median voiced F0 sits within roughly +/-10% (about 1.5 semitones) of the entry's Hz target."
+reason = "voice"
+
+# Source: Timbre and vocal-tract spectral balance (https://en.wikipedia.org/wiki/Timbre)
+[[check]]
+field = "timbre"
+who = "person"
+how = "Listen blind on neutral headphones or studio monitors at matched loudness (~-23 LUFS, EBU R 128) and judge chest-to-mask spectral balance and vocal-tract resonance against dark, warm, balanced, bright, light, nasal, or hollow."
+ask = "Does the voice's spectral balance and resonance match the timbre values in the entry?"
+kept = "Perceived vocal body, brightness, and resonance fit timbre."
+reason = "voice"
+
+# Source: Phonation / glottal voice quality continuum (https://en.wikipedia.org/wiki/Voice_quality)
+[[check]]
+field = "phonation"
+who = "person"
+how = "Listen to sustained vowels and phrase endings in a quiet room at matched loudness, noting clean modal clarity, breathy air, creaky fry, rasp, slackness, or pressed tension."
+ask = "Does the glottal voice quality match the entry's phonation values?"
+kept = "Heard phonation matches the listed traits without unintended rasp or strain."
+reason = "voice"
+
+# Source: Speech tempo — articulation rate excluding pauses (https://en.wikipedia.org/wiki/Speech_tempo)
+[[check]]
+field = "pace"
+who = "code"
+how = "Count spoken words (from aligned transcript or word count) and divide by total voiced speech time after subtracting inter-phrase silences over 200 ms, expressed in words per minute."
+measure = "speech.pace"
+tool = ""
+kept = "Measured articulation rate sits within roughly +/-10% of the entry's WPM target so a listener does not hear it as rushed or dragging."
+reason = "pace"
+
+# Source: ToBI prosodic phrasing and break indices (https://en.wikipedia.org/wiki/ToBI)
+[[check]]
+field = "pauses"
+who = "model"
+how = "Align audio with phrase and sentence boundaries, measure pause frequency and duration at clause breaks, and judge whether break placement matches the described pacing."
+ask = "Do phrase and sentence pauses match the frequency and length described in the entry?"
+kept = "Pauses land at grammatical boundaries with lengths matching tight, natural, measured, or long."
+reason = "prosody"
+
+# Source: 10th-90th percentile F0 span in semitones (https://pmc.ncbi.nlm.nih.gov/articles/PMC13239389/; operational bands from cdsv/form.toml)
+[[check]]
+field = "pitch-range"
+who = "code"
+how = "Extract voiced F0 contour and compute the 90th-to-10th percentile span in semitones (12 * log2(F0_p90 / F0_p10)), mapped to cdsv/form.toml bands: <2 monotone, 2–4 narrow, 4–7 moderate, >7 wide."
+measure = "speech.pitch_range_st"
+tool = ""
+kept = "The 10th–90th percentile F0 span in semitones falls inside the entry's pitch-range band."
+reason = "prosody"
+
+# Source: Intonation boundary tones and pitch contours (https://en.wikipedia.org/wiki/Intonation_(linguistics))
+[[check]]
+field = "intonation"
+who = "model"
+how = "Inspect sentence-final F0 contours and listen across statements and clauses to classify habitual phrase endings (even, grounded downward fall, conversational, lifted rise, or melodic)."
+ask = "Does the phrase-ending pitch movement match the entry's intonation pattern?"
+kept = "Boundary contours follow the described tendency without unintended uptalk or flatness."
+reason = "prosody"
+
+# Source: Connected speech lenition and elision (https://en.wikipedia.org/wiki/Connected_speech)
+[[check]]
+field = "articulation"
+who = "person"
+how = "Listen to unstressed syllables, consonant clusters, and word endings in a 10–15 s clip and rate consonant precision from crisp citation forms to relaxed or slurred reduction."
+ask = "Is the consonant and vowel precision as crisp or relaxed as the entry specifies?"
+kept = "Perceived clarity of consonants and word endings fits the articulation value."
+reason = "voice"
+
+[[check]]
+field = "effort"
+who = "model"
+how = "Listen to the loudness-normalized clip for vocal effort cues (whispered airflow, soft fold closure, conversational effort, projected drive, or declamatory force) separate from playback gain."
+ask = "Does the speaker's vocal effort match the entry's effort level?"
+kept = "Perceived vocal effort matches the entry regardless of playback volume."
+reason = "prosody"
+
+[[check]]
+field = "breath"
+who = "person"
+how = "Listen once between phrases and sentences without looking at the entry or transcript, noting audible intake breaths."
+ask = "Do you hear the amount of intake breath described by the entry?"
+kept = "Audible breath between phrases matches none, subtle, audible, or heavy."
+reason = "voice"
+
+[[check]]
+field = "delivery-mode"
+who = "model"
+how = "Listen to a complete 15–20 s passage and classify the speaker's broad delivery mode toward the listener (narration, conversational, presentation, broadcast, or character)."
+ask = "Does the spoken delivery fit the intended delivery-mode?"
+kept = "Spoken stance suits the named delivery-mode."
+reason = "voice"
+
+# Source: W3C EmotionML categories (https://www.w3.org/TR/emotionml/)
+[[check]]
+field = "mood"
+who = "model"
+how = "Classify the clip's baseline emotional colouring across neutral, calm, warm, serious, cheerful, playful, excited, empathetic, urgent, anxious, angry, sad, or sombre."
+ask = "Does the voice carry the habitual emotional colouring named in the entry?"
+kept = "Detected affective baseline matches the entry's mood."
+reason = "prosody"

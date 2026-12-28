@@ -1,0 +1,311 @@
+# Checks for cdsg/form.toml (graphic), in field order.
+contract = 1
+category = "graphic"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect the rendered graphic against the listed character adjectives, strongest first."
+ask = "Does the graphic embody the style adjectives listed in character?"
+kept = "Visual impression aligns with the entry's character adjectives."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "model"
+how = "Examine the graphic for the defining visual trait named in signature that separates it from peer graphic styles."
+ask = "Is the defining visual trait in signature clearly visible?"
+kept = "The signature graphic trait is unmistakably present."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect chart types, shadows, fills, labels, and decoration against every prohibition listed in never."
+ask = "Is the graphic completely free of every banned pattern in never?"
+kept = "None of the prohibitions in never appears in the graphic."
+reason = "off_brief"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare ground, ink, accent, palette, typefaces, elevation, and corners against the referenced cdsl look entry."
+ask = "Do the graphic's colours, type, and surfaces draw consistently from the referenced look?"
+kept = "Palette, typography, and surface tokens align with the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "geometry"
+who = "model"
+how = "Inspect paths and edges at 100% zoom to distinguish geometric precision, pixel-grid alignment, un-antialiased crisp edges, or hand-drawn sketch wobble."
+ask = "Are lines and shapes drawn in the mode named by geometry?"
+kept = "Line precision, anti-aliasing, or sketch irregularity match geometry."
+reason = "off_style"
+
+[[check]]
+field = "projection"
+who = "model"
+how = "Inspect spatial axes and foreshortening to classify flat 2D, isometric, orthographic, oblique, or perspective projection."
+ask = "Does the graphic project geometry according to projection?"
+kept = "Projection geometry matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "paint"
+who = "model"
+how = "Inspect closed shapes for outline-only strokes, solid unstroked fills, filled shapes with distinct borders, gradient transitions, or hatch/dot patterns."
+ask = "Do closed shapes carry only the fill, stroke, gradient, or pattern layers named in paint?"
+kept = "Fill, stroke, gradient, and pattern layering match paint."
+reason = "off_style"
+
+[[check]]
+field = "stroke-width"
+who = "code"
+how = "Read SVG stroke-width or canvas lineWidth on primary lines and connectors, scaled to canvas-width (or 96 dpi CSS px when unset)."
+measure = "stroke.width"
+tool = ""
+kept = "Primary stroke thickness matches stroke-width within +/-0.25 px."
+reason = "off_style"
+
+[[check]]
+field = "radius"
+who = "code"
+how = "Read SVG rx/ry or box border-radius on right-angle boxes, bars, and icon frames, scaled to canvas-width (0 means sharp corners)."
+measure = "shape.corner_radius"
+tool = ""
+kept = "Corner radius matches radius within +/-0.5 px."
+reason = "off_style"
+
+[[check]]
+field = "colour-strategy"
+who = "model"
+how = "Inspect colour assignment across all marks and series to verify accent-highlight, multi-series, two-tone, monochrome, or achromatic."
+ask = "Does the graphic deploy colour across series and marks according to colour-strategy?"
+kept = "Colour role distribution matches the named strategy."
+reason = "palette"
+
+[[check]]
+field = "polarity"
+who = "code"
+how = "Compare background luminance against primary ink luminance (light: light ground with dark foreground; dark: dark ground with light foreground) against the selected polarity sublevel of look."
+measure = "colour.polarity"
+tool = ""
+kept = "Graphic ground and ink follow the light or dark polarity of look."
+reason = "palette"
+
+[[check]]
+field = "canvas-ground"
+who = "code"
+how = "Inspect background layer/alpha channel and compare against transparent, look ground, or look surface from the active polarity of look."
+measure = "colour.ground_mode"
+tool = ""
+kept = "Canvas background matches the specified canvas-ground mode."
+reason = "palette"
+
+# Source: W3C WCAG 2.2 SC 1.4.11 Non-text Contrast (https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+[[check]]
+field = "mark-contrast-min"
+who = "code"
+how = "Extract foreground mark/stroke sRGB colours and adjacent ground colour from SVG/DOM or pixels and compute WCAG 2 relative-luminance contrast ratio."
+measure = "colour.contrast"
+tool = ""
+kept = "Every meaningful mark and stroke meets at least mark-contrast-min against its adjacent ground."
+reason = "contrast"
+
+[[check]]
+field = "label-placement"
+who = "model"
+how = "Check how series, slices, and nodes are identified (directly on marks/edges, via separate legend, mixed, or none)."
+ask = "Are data marks and elements identified using label-placement?"
+kept = "Labeling follows direct, legend, mixed, or none."
+reason = "off_style"
+
+[[check]]
+field = "title-align"
+who = "model"
+how = "Inspect title and subtitle placement above the graphic (left, centre, right, or none)."
+ask = "Is the title block aligned (or omitted) according to title-align?"
+kept = "Title and subtitle alignment matches title-align."
+reason = "off_style"
+
+[[check]]
+field = "source-line"
+who = "model"
+how = "Check the bottom edge of the graphic for attribution/footnotes (footer-left, footer-split, or omitted)."
+ask = "Does the attribution/source footer match source-line?"
+kept = "Source line placement or omission matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "legend-position"
+who = "model"
+how = "When a legend is drawn, check whether it sits at top, bottom, left, right, or inside an open corner of the plot area."
+ask = "If a legend is present, is it positioned at legend-position?"
+kept = "Legend placement matches top, bottom, left, right, or inside."
+reason = "off_style"
+
+[[check]]
+field = "number-format"
+who = "model"
+how = "Inspect numeric tick and data values for notation style (compact-si, grouped, plain, or scientific)."
+ask = "Are numbers on axes and labels formatted using number-format?"
+kept = "Numeric formatting matches compact-si, grouped, plain, or scientific."
+reason = "off_style"
+
+[[check]]
+field = "spines"
+who = "model"
+how = "Inspect the four borders of the plot area in charts to verify which spines (bottom, left, top, right) are drawn."
+ask = "Does the chart draw only the axis border lines listed in spines?"
+kept = "Drawn plot spines match the entry's spines list."
+reason = "off_style"
+
+[[check]]
+field = "gridlines"
+who = "model"
+how = "Inspect reference lines behind chart marks to classify none, value-axis, category-axis, both, or major-and-minor."
+ask = "Do background reference lines match gridlines?"
+kept = "Drawn gridlines match the entry."
+reason = "off_style"
+
+[[check]]
+field = "ticks"
+who = "model"
+how = "Inspect axis tick marks relative to axis lines (none, outside, inside, or cross)."
+ask = "Are axis tick marks placed according to ticks?"
+kept = "Tick placement matches none, outside, inside, or cross."
+reason = "off_style"
+
+[[check]]
+field = "zero-baseline"
+who = "model"
+how = "Read the minimum value on quantitative axes of bars, areas, and lines and check against always-for-length, always, or data-range."
+ask = "Do quantitative chart axes honour the zero-baseline rule?"
+kept = "Bar/area/line baselines follow zero-baseline without misleading truncation."
+reason = "off_style"
+
+[[check]]
+field = "curve-interpolation"
+who = "model"
+how = "Inspect how consecutive points are connected on line and area charts (linear, monotone, step, or cardinal)."
+ask = "Are data points joined using curve-interpolation?"
+kept = "Line/area segment geometry matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "point-markers"
+who = "model"
+how = "Check vertex markers on line charts against none, all, endpoints-only, or sparse."
+ask = "Do vertex dot/symbol markers on lines match point-markers?"
+kept = "Point marker placement matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "connector-routing"
+who = "model"
+how = "Inspect edge path segments between diagram nodes (orthogonal, step-rounded, curved, or straight)."
+ask = "Do connector lines route using connector-routing?"
+kept = "Edge geometry matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "arrowhead"
+who = "model"
+how = "Inspect target endpoints of directed edges for solid-triangle, open-chevron, dot, diamond, or none."
+ask = "Do directed connector tips use the marker named in arrowhead?"
+kept = "Endpoint markers match arrowhead."
+reason = "off_style"
+
+[[check]]
+field = "node-shape"
+who = "model"
+how = "Inspect default entity containers in diagrams (rectangle, pill, circle, diamond, or plain-label)."
+ask = "Do standard diagram nodes use the silhouette in node-shape?"
+kept = "Entity shapes match node-shape."
+reason = "off_style"
+
+[[check]]
+field = "flow-direction"
+who = "model"
+how = "Trace primary directed edges from inputs/roots to outputs and confirm left-to-right, top-to-bottom, right-to-left, or bottom-to-top flow."
+ask = "Does the diagram progress in the direction set by flow-direction?"
+kept = "Reading progression matches flow-direction."
+reason = "off_style"
+
+[[check]]
+field = "container-style"
+who = "model"
+how = "Inspect nested group boundaries or clusters for outlined-band, filled-zone, dashed-boundary, or none."
+ask = "Are nested diagram groups drawn with container-style?"
+kept = "Group enclosures match container-style."
+reason = "off_style"
+
+[[check]]
+field = "line-cap"
+who = "code"
+how = "Read SVG stroke-linecap (or canvas lineCap) on open stroked paths."
+measure = "stroke.line_cap"
+tool = ""
+kept = "Open path endpoints use butt, round, or square as specified."
+reason = "off_style"
+
+[[check]]
+field = "line-join"
+who = "code"
+how = "Read SVG stroke-linejoin (or canvas lineJoin) at multi-segment path corners."
+measure = "stroke.line_join"
+tool = ""
+kept = "Path corners use miter, round, or bevel as specified."
+reason = "off_style"
+
+[[check]]
+field = "dash-style"
+who = "model"
+how = "Inspect reference lines, container boundaries, and secondary connectors to classify stroke pattern as solid, dashed, dotted, or dash-dot."
+ask = "Do reference lines, boundaries, and secondary connectors use the stroke pattern in dash-style?"
+kept = "Stroke pattern matches solid, dashed, dotted, or dash-dot."
+reason = "off_style"
+
+[[check]]
+field = "fill-opacity"
+who = "code"
+how = "Read SVG fill-opacity or RGBA alpha channel on filled marks, bands, and diagram containers as a percentage (0–100)."
+measure = "colour.fill_opacity"
+tool = ""
+kept = "Measured fill opacity matches fill-opacity within +/-2 percentage points."
+reason = "off_style"
+
+[[check]]
+field = "canvas-width"
+who = "code"
+how = "Read SVG viewBox width or coordinate space width in px."
+measure = "layout.canvas_width"
+tool = ""
+kept = "Reference coordinate space width matches canvas-width."
+reason = "dimensions"
+
+[[check]]
+field = "aspect"
+who = "code"
+how = "Compute canvas width / height from SVG viewBox or pixel dimensions (skip ratio lock when aspect = \"auto\")."
+measure = "image.aspect"
+tool = ""
+kept = "Canvas width-to-height ratio matches aspect within 1% (or follows content when auto)."
+reason = "dimensions"
+
+[[check]]
+field = "padding"
+who = "code"
+how = "Compute bounding box of all drawn content relative to canvas outer edges and verify minimum margin >= padding."
+measure = "layout.margin"
+tool = ""
+kept = "Clear safe zone on all four sides is at least padding px."
+reason = "safe_area"
+
+[[check]]
+field = "element-gap"
+who = "model"
+how = "Inspect spacing between distinct shapes, icon strokes, bars, and diagram nodes against element-gap px at canvas-width so elements do not crowd or collide."
+ask = "Do distinct shapes, bars, and nodes keep at least element-gap visual separation?"
+kept = "Minimum visual separation between distinct elements meets element-gap."
+reason = "safe_area"

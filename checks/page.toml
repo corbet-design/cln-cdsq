@@ -1,0 +1,389 @@
+# Checks for cdsp/form.toml (page), in field order.
+contract = 1
+category = "page"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect representative pages and spreads at full-page view and compare feel and visual weight against character."
+ask = "Do the laid-out pages carry the adjectives listed in character?"
+kept = "Overall page feel matches the entry's character traits."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Look at a spread blind alongside other documents and verify the single structural trait named in signature is immediately clear."
+ask = "Is the defining page trait in signature clearly visible?"
+kept = "Reviewer recognises the signature structural trait."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect margins, breaks, headers, and density across pages against every prohibition listed in never."
+ask = "Are all pages completely free of every forbidden layout flaw in never?"
+kept = "Zero violations of any rule in never appear in the document."
+reason = "off_brief"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare page colour roles, typefaces, type scale, and spacing tokens against the referenced cdsl look entry."
+ask = "Do page colours, typefaces, and scales follow the referenced look?"
+kept = "Visual look matches the linked cdsl entry."
+reason = "palette"
+
+# Source: W3C CSS Paged Media Level 3 (https://www.w3.org/TR/css-page-3/)
+[[check]]
+field = "format"
+who = "code"
+how = "Read page media/trim box dimensions from PDF MediaBox/TrimBox or CSS @page rules and match against ISO/US format preset (or continuous unpaginated height)."
+measure = "page.format"
+tool = ""
+kept = "Rendered page size or continuous mode matches format."
+reason = "dimensions"
+
+[[check]]
+field = "width"
+who = "code"
+how = "Read trimmed page width in points from PDF TrimBox/MediaBox or CSS and convert to millimetres (pt * 25.4 / 72)."
+measure = "page.width"
+tool = ""
+kept = "Trimmed page width equals width within +/-0.5 mm."
+reason = "dimensions"
+
+[[check]]
+field = "height"
+who = "code"
+how = "Read trimmed page height in points from PDF TrimBox/MediaBox or CSS and convert to millimetres (omit when format = \"continuous\")."
+measure = "page.height"
+tool = ""
+kept = "Trimmed page height equals height within +/-0.5 mm."
+reason = "dimensions"
+
+[[check]]
+field = "orientation"
+who = "code"
+how = "Compare trimmed page width and height to classify portrait (h > w), landscape (w > h), or square (w == h)."
+measure = "page.orientation"
+tool = ""
+kept = "Page axis orientation matches portrait, landscape, or square."
+reason = "dimensions"
+
+[[check]]
+field = "sides"
+who = "code"
+how = "Inspect CSS @page :left/:right rules or odd/even PDF page margin boxes to verify uniform single-sided margins vs mirrored inner/outer facing spreads."
+measure = "page.sides"
+tool = ""
+kept = "Inner and outer margins stay uniform for single or mirror cleanly across verso/recto for facing."
+reason = "safe_area"
+
+[[check]]
+field = "margin-top"
+who = "code"
+how = "Measure distance in mm from top trim edge to top of the printable body frame (excluding running header)."
+measure = "layout.margin"
+tool = ""
+kept = "Top margin matches margin-top within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "margin-bottom"
+who = "code"
+how = "Measure distance in mm from bottom trim edge to bottom of the printable body frame (excluding running footer)."
+measure = "layout.margin"
+tool = ""
+kept = "Bottom margin matches margin-bottom within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "margin-inner"
+who = "code"
+how = "Measure spine/left margin in mm (subtracting binding-offset and any inner margin-column)."
+measure = "layout.margin"
+tool = ""
+kept = "Inner/left margin matches margin-inner within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "margin-outer"
+who = "code"
+how = "Measure fore-edge/right margin in mm (excluding any outer margin-column)."
+measure = "layout.margin"
+tool = ""
+kept = "Outer/right margin matches margin-outer within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "grid-kind"
+who = "model"
+how = "Inspect blurred or thumbnail views of representative pages (squint test) to classify skeleton as manuscript, column, modular, or hierarchical."
+ask = "Does the page skeleton follow manuscript, column, modular, or hierarchical?"
+kept = "Page block structure matches grid-kind."
+reason = "off_style"
+
+[[check]]
+field = "columns"
+who = "code"
+how = "Detect distinct horizontal x-intervals of body text lines inside the printable area and count primary body columns."
+measure = "layout.columns"
+tool = ""
+kept = "Body column count equals columns."
+reason = "off_style"
+
+[[check]]
+field = "column-gap"
+who = "code"
+how = "Measure horizontal distance in mm between adjacent body columns when columns > 1."
+measure = "layout.column_gap"
+tool = ""
+kept = "Column alley matches column-gap within +/-0.5 mm."
+reason = "off_style"
+
+[[check]]
+field = "column-rule"
+who = "code"
+how = "Inspect vector paths or CSS column-rule between body columns for none, hairline, or double rule."
+measure = "layout.column_rule"
+tool = ""
+kept = "Dividing rule between columns matches none, hairline, or double."
+reason = "off_style"
+
+# Source: Butterick's Practical Typography — Line length (https://practicaltypography.com/line-length.html)
+[[check]]
+field = "measure"
+who = "code"
+how = "Count characters including spaces per full body line (excluding short final paragraph lines) across body pages and compute median line measure."
+measure = "type.line_measure"
+tool = ""
+kept = "Body line length lies inside the entry's [min, max] character range."
+reason = "type"
+
+[[check]]
+field = "margin-column"
+who = "model"
+how = "Inspect pages for a dedicated narrow marginalia/sidehead track inside the printable area (none, outer, left, or right)."
+ask = "Does the marginalia track sit in the position named by margin-column?"
+kept = "Marginalia track position matches none, outer, left, or right."
+reason = "off_style"
+
+[[check]]
+field = "margin-column-width"
+who = "code"
+how = "Measure width in mm of the reserved marginalia track when margin-column is not none."
+measure = "layout.margin_column_width"
+tool = ""
+kept = "Marginalia track width matches margin-column-width within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "margin-column-gap"
+who = "code"
+how = "Measure horizontal gap in mm between body columns and margin-column track when margin-column is not none."
+measure = "layout.margin_column_gap"
+tool = ""
+kept = "Separation between body and margin track matches margin-column-gap within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "baseline-grid"
+who = "code"
+how = "Compare line-box y-coordinates across adjacent columns and facing pages modulo body leading to distinguish locked vs free baselines."
+measure = "layout.baseline_grid"
+tool = ""
+kept = "Body lines snap across columns when locked (or flow freely when free)."
+reason = "type"
+
+[[check]]
+field = "page-types"
+who = "model"
+how = "Page through cover, title, front matter, openers, body, first page, appendix, and blank pages to confirm each matches its template rules."
+ask = "Do the document's special pages match the page-types listed in the entry?"
+kept = "Special page templates appear and suppress/keep furniture as expected."
+reason = "off_style"
+
+[[check]]
+field = "section-start"
+who = "code"
+how = "Check page numbers and layout positions where chapters or major divisions start (recto odd page, verso even page, new-page, or inline flow)."
+measure = "page.section_start"
+tool = ""
+kept = "Every major division begins on recto, verso, new-page, or inline as configured."
+reason = "off_style"
+
+[[check]]
+field = "opener-sinkage"
+who = "code"
+how = "On opener or first-page templates, measure vertical drop in mm from margin-top down to the title/opening block."
+measure = "page.opener_sinkage"
+tool = ""
+kept = "Opener top drop matches opener-sinkage within +/-1 mm."
+reason = "safe_area"
+
+[[check]]
+field = "heading-placement"
+who = "model"
+how = "Inspect section headings relative to body prose (inline-block, hangline, margin-side, or run-in)."
+ask = "Are section headings placed according to heading-placement?"
+kept = "Heading positioning matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "float-width"
+who = "model"
+how = "Inspect tables, figures, and callouts across pages to verify their maximum width obeys column, span-all, outer-margin, full-bleed, or spread."
+ask = "Do figures, tables, and callouts stay within the width rule in float-width?"
+kept = "Float and figure widths obey float-width."
+reason = "off_style"
+
+[[check]]
+field = "notes-placement"
+who = "model"
+how = "Inspect where notes appear in the rendered pages (none, footnote, sidenote, or endnote)."
+ask = "Are notes placed in the region specified by notes-placement?"
+kept = "Note placement matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "header-place"
+who = "code"
+how = "Inspect text/element bounding boxes in the top margin area across pages to classify none, outer, inner, centre, split, or full-width."
+measure = "page.margin_place"
+tool = ""
+kept = "Running header placement matches header-place."
+reason = "off_style"
+
+[[check]]
+field = "header-content"
+who = "model"
+how = "Read running headers on standard body pages and verify their fields match the list in header-content."
+ask = "Does the running header show only the information listed in header-content?"
+kept = "Running header items match header-content."
+reason = "off_style"
+
+[[check]]
+field = "header-rule"
+who = "code"
+how = "Inspect horizontal vector rules or CSS borders below the running header area for none, hairline, or double."
+measure = "page.margin_rule"
+tool = ""
+kept = "Running header divider matches none, hairline, or double."
+reason = "off_style"
+
+[[check]]
+field = "footer-place"
+who = "code"
+how = "Inspect text/element bounding boxes in the bottom margin area across pages to classify none, outer, inner, centre, split, or full-width."
+measure = "page.margin_place"
+tool = ""
+kept = "Running footer placement matches footer-place."
+reason = "off_style"
+
+[[check]]
+field = "footer-content"
+who = "model"
+how = "Read running footers on standard body pages and verify their fields match the list in footer-content."
+ask = "Does the running footer show only the information listed in footer-content?"
+kept = "Running footer items match footer-content."
+reason = "off_style"
+
+[[check]]
+field = "footer-rule"
+who = "code"
+how = "Inspect horizontal vector rules or CSS borders above the running footer area for none, hairline, or double."
+measure = "page.margin_rule"
+tool = ""
+kept = "Running footer divider matches none, hairline, or double."
+reason = "off_style"
+
+[[check]]
+field = "page-numbering"
+who = "code"
+how = "Read page number strings on body pages (where page-number appears in header-content or footer-content) and match pattern against arabic, roman-lower, or page-of-total."
+measure = "page.numbering"
+tool = ""
+kept = "Body page numbers match page-numbering."
+reason = "off_style"
+
+[[check]]
+field = "text-alignment"
+who = "code"
+how = "Check left and right x-coordinates of wrapped body lines in paragraphs to classify left, justify, centre, or right."
+measure = "text.alignment"
+tool = ""
+kept = "Body prose alignment matches the entry."
+reason = "type"
+
+[[check]]
+field = "paragraph-signal"
+who = "code"
+how = "Measure first-line x-offset and vertical gap between consecutive body paragraphs to classify indent, space, or both."
+measure = "text.paragraph_signal"
+tool = ""
+kept = "Paragraph starts match indent, space, or both."
+reason = "type"
+
+[[check]]
+field = "indent-size"
+who = "code"
+how = "Divide first-line indent width in pt/px by body font size when paragraph-signal is indent or both."
+measure = "text.indent_size"
+tool = ""
+kept = "First-line indent in em matches indent-size within +/-0.1 em."
+reason = "type"
+
+[[check]]
+field = "paragraph-gap"
+who = "code"
+how = "Divide vertical space between consecutive paragraphs by body line height when paragraph-signal is space or both."
+measure = "text.paragraph_gap"
+tool = ""
+kept = "Inter-paragraph gap in lines matches paragraph-gap within +/-0.1 lines."
+reason = "type"
+
+[[check]]
+field = "hyphenation"
+who = "code"
+how = "Scan line endings and page breaks for soft/line-break hyphens to classify auto, no-across-page, or none."
+measure = "text.hyphenation"
+tool = ""
+kept = "Hyphenation follows auto, no-across-page (zero page-turn hyphens), or none."
+reason = "type"
+
+[[check]]
+field = "bottom-edge"
+who = "code"
+how = "Measure bottom-line y-coordinates of full body pages across spreads to distinguish flush alignment from ragged breaks."
+measure = "page.bottom_edge"
+tool = ""
+kept = "Page bottoms align when flush or break cleanly without vertical stretching when ragged."
+reason = "off_style"
+
+[[check]]
+field = "binding-offset"
+who = "code"
+how = "Measure extra inner gutter allowance added on facing pages beyond margin-inner in mm."
+measure = "page.binding_offset"
+tool = ""
+kept = "Inner binding allowance matches binding-offset within +/-0.5 mm."
+reason = "safe_area"
+
+[[check]]
+field = "bleed"
+who = "code"
+how = "Compare MediaBox / BleedBox against TrimBox in PDF output to measure bleed allowance in mm beyond trim edges."
+measure = "page.bleed"
+tool = ""
+kept = "Bleed extent outside the trim box matches bleed."
+reason = "safe_area"
+
+[[check]]
+field = "fold-marks"
+who = "code"
+how = "Measure y-coordinates of fold and punch ticks along the left/outer edge in mm and compare against none, din-5008-a (87/192 mm + 148.5 mm), din-5008-b (105/210 mm + 148.5 mm), trifold, or bifold."
+measure = "page.fold_marks"
+tool = ""
+kept = "Fold and punch marks match the entry's standard positions within +/-0.5 mm."
+reason = "safe_area"

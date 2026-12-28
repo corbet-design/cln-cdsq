@@ -1,0 +1,332 @@
+# Checks for cdsl/form.toml (look), in field order.
+contract = 1
+category = "look"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect representative pages/screens using this look and compare overall visual impression against the adjectives in character."
+ask = "Does the look convey the visual adjectives listed in character?"
+kept = "Overall surface, colour, and type impression matches character."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "model"
+how = "Inspect the rendered interface or page for the defining visual trait named in signature."
+ask = "Is the defining visual trait in signature clearly visible?"
+kept = "The signature look trait stands out consistently."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect surfaces, borders, shadows, gradients, and colours against every exclusion listed in never."
+ask = "Is the work completely free of every excluded visual trait in never?"
+kept = "Zero banned visual effects or combinations from never appear."
+reason = "off_brief"
+
+[[check]]
+field = "brand"
+who = "model"
+how = "Compare core colours and typeface families against the referenced cdsb brand entry (when brand is set)."
+ask = "Do core colours and typefaces draw faithfully from the referenced brand?"
+kept = "Brand tokens align with the linked cdsb brand."
+reason = "palette"
+
+[[check]]
+field = "polarity"
+who = "code"
+how = "Compute relative luminance of ground and primary ink; light requires ground luminance > ink luminance (and high ground luminance), dark requires the reverse."
+measure = "colour.polarity"
+tool = ""
+kept = "Ground and ink luminance polarity matches light or dark."
+reason = "palette"
+
+# Source: CIELAB Delta E perceptual colour distance (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "ground"
+who = "code"
+how = "Read page/canvas background token or sRGB hex value and compare against ground (Delta E <= 2 on rasterized output)."
+measure = "colour.srgb"
+tool = ""
+kept = "Canvas background colour matches ground."
+reason = "palette"
+
+[[check]]
+field = "surface"
+who = "code"
+how = "Read elevated card/panel background colour from CSS/DOM/SVG and compare sRGB hex against surface."
+measure = "colour.srgb"
+tool = ""
+kept = "Card and panel surface colour matches surface."
+reason = "palette"
+
+[[check]]
+field = "surface-alt"
+who = "code"
+how = "Read secondary/inset surface background colour from CSS/DOM/SVG and compare sRGB hex against surface-alt."
+measure = "colour.srgb"
+tool = ""
+kept = "Inset and alternating row background matches surface-alt."
+reason = "palette"
+
+[[check]]
+field = "ink"
+who = "code"
+how = "Read primary text and foreground colour from CSS/DOM/SVG and compare sRGB hex against ink."
+measure = "colour.srgb"
+tool = ""
+kept = "Primary foreground text matches ink."
+reason = "palette"
+
+[[check]]
+field = "ink-muted"
+who = "code"
+how = "Read secondary caption/metadata text colour from CSS/DOM/SVG and compare sRGB hex against ink-muted."
+measure = "colour.srgb"
+tool = ""
+kept = "Muted label and caption colour matches ink-muted."
+reason = "palette"
+
+[[check]]
+field = "accent"
+who = "code"
+how = "Read primary highlight/action colour from CSS/DOM/SVG and compare sRGB hex against accent."
+measure = "colour.srgb"
+tool = ""
+kept = "Primary accent elements match accent."
+reason = "palette"
+
+[[check]]
+field = "accent-ink"
+who = "code"
+how = "Read foreground text/icon colour placed on solid accent fills and compare sRGB hex against accent-ink."
+measure = "colour.srgb"
+tool = ""
+kept = "Text and icons on accent fills match accent-ink."
+reason = "palette"
+
+[[check]]
+field = "border"
+who = "code"
+how = "Read hairline rule and container border colour from CSS/DOM/SVG and compare sRGB hex against border."
+measure = "colour.srgb"
+tool = ""
+kept = "Rules and container borders match border."
+reason = "palette"
+
+[[check]]
+field = "palette"
+who = "code"
+how = "Extract ordered series/secondary swatch hex values from CSS/DOM/SVG and compare against the entry's palette list."
+measure = "colour.palette"
+tool = ""
+kept = "Additional series colours follow the entry's palette."
+reason = "palette"
+
+[[check]]
+field = "info"
+who = "code"
+how = "Read informational notice/callout semantic colour token or rendered status colour and compare sRGB hex against info."
+measure = "colour.srgb"
+tool = ""
+kept = "Informational state colour matches info."
+reason = "palette"
+
+[[check]]
+field = "success"
+who = "code"
+how = "Read positive/pass semantic colour token or rendered status colour and compare sRGB hex against success."
+measure = "colour.srgb"
+tool = ""
+kept = "Success state colour matches success."
+reason = "palette"
+
+[[check]]
+field = "warning"
+who = "code"
+how = "Read caution/warning semantic colour token or rendered status colour and compare sRGB hex against warning."
+measure = "colour.srgb"
+tool = ""
+kept = "Warning state colour matches warning."
+reason = "palette"
+
+[[check]]
+field = "danger"
+who = "code"
+how = "Read error/destructive semantic colour token or rendered status colour and compare sRGB hex against danger."
+measure = "colour.srgb"
+tool = ""
+kept = "Danger state colour matches danger."
+reason = "palette"
+
+# Source: W3C WCAG 2.2 SC 1.4.3 Contrast (Minimum) (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+[[check]]
+field = "contrast-min"
+who = "code"
+how = "Extract required text colour pairs from the work (ink and ink-muted against ground, surface, and surface-alt; accent-ink against accent) and compute WCAG 2 relative-luminance contrast ratio."
+measure = "colour.contrast"
+tool = ""
+kept = "Every required foreground/background colour pair reaches at least contrast-min."
+reason = "contrast"
+
+[[check]]
+field = "display-face"
+who = "code"
+how = "Inspect computed font-family list on headings and display text in DOM/PDF/SVG and verify it matches display-face."
+measure = "type.font_family"
+tool = ""
+kept = "Display headings resolve using the display-face stack."
+reason = "type"
+
+[[check]]
+field = "body-face"
+who = "code"
+how = "Inspect computed font-family list on body prose in DOM/PDF/SVG and verify it matches body-face."
+measure = "type.font_family"
+tool = ""
+kept = "Running text resolves using the body-face stack."
+reason = "type"
+
+[[check]]
+field = "mono-face"
+who = "code"
+how = "Inspect computed font-family list on code and tabular labels in DOM/PDF/SVG and verify it matches mono-face."
+measure = "type.font_family"
+tool = ""
+kept = "Monospace text resolves using the mono-face stack."
+reason = "type"
+
+[[check]]
+field = "type-base"
+who = "code"
+how = "Read computed body font-size in px at standard 96 dpi scale from CSS/DOM or PDF points * 96/72."
+measure = "type.font_size"
+tool = ""
+kept = "Base body size equals type-base within +/-0.5 px."
+reason = "type"
+
+[[check]]
+field = "type-ratio"
+who = "code"
+how = "Divide consecutive heading step font sizes (e.g. h2/h3, h1/h2) and compare against type-ratio."
+measure = "type.scale_ratio"
+tool = ""
+kept = "Modular heading steps follow type-ratio within +/-0.05."
+reason = "type"
+
+[[check]]
+field = "weight-display"
+who = "code"
+how = "Read computed numeric font-weight on headings and display text (1–1000)."
+measure = "type.font_weight"
+tool = ""
+kept = "Heading font weight matches weight-display."
+reason = "type"
+
+[[check]]
+field = "weight-body"
+who = "code"
+how = "Read computed numeric font-weight on running body prose (1–1000)."
+measure = "type.font_weight"
+tool = ""
+kept = "Body text font weight matches weight-body."
+reason = "type"
+
+[[check]]
+field = "line-height"
+who = "code"
+how = "Divide computed body line height by computed body font size to get the unitless multiplier."
+measure = "type.line_height"
+tool = ""
+kept = "Body line-height multiplier matches line-height within +/-0.05."
+reason = "type"
+
+[[check]]
+field = "line-height-display"
+who = "code"
+how = "Divide computed display heading line height by display font size to get the unitless multiplier."
+measure = "type.line_height"
+tool = ""
+kept = "Display line-height multiplier matches line-height-display within +/-0.05."
+reason = "type"
+
+[[check]]
+field = "tracking-display"
+who = "code"
+how = "Read computed letter-spacing on headings normalized to em (letter-spacing px / font-size px)."
+measure = "type.letter_spacing"
+tool = ""
+kept = "Display tracking in em matches tracking-display within +/-0.01 em."
+reason = "type"
+
+[[check]]
+field = "radius"
+who = "code"
+how = "Read computed border-radius in px on cards and standard containers."
+measure = "shape.corner_radius"
+tool = ""
+kept = "Container corner radius matches radius within +/-0.5 px."
+reason = "off_style"
+
+[[check]]
+field = "border-width"
+who = "code"
+how = "Read computed border/stroke width in px on rules, dividers, and containers."
+measure = "stroke.width"
+tool = ""
+kept = "Rule and container stroke width matches border-width."
+reason = "off_style"
+
+[[check]]
+field = "border-style"
+who = "code"
+how = "Read computed border-style / SVG stroke-dasharray on borders and dividers."
+measure = "stroke.dash_style"
+tool = ""
+kept = "Border line pattern matches solid, dashed, or dotted."
+reason = "off_style"
+
+[[check]]
+field = "pattern"
+who = "model"
+how = "Inspect grounds and panels at 100% scale for any repeating dot, grid, or line texture."
+ask = "Does the surface background show the repeating pattern (or plain none) named in pattern?"
+kept = "Surface tiling matches none, dots, grid, or lines without visual clutter."
+reason = "off_style"
+
+[[check]]
+field = "elevation"
+who = "model"
+how = "Inspect stacked cards, menus, and panels at 100% scale and identify how they separate from the ground (flat, hairline, tonal, soft-shadow, hard-shadow, glow, or translucent)."
+ask = "Do elevated surfaces separate from the ground using the mechanism in elevation?"
+kept = "Visual separation mechanism matches the entry's elevation."
+reason = "off_style"
+
+[[check]]
+field = "shadow"
+who = "code"
+how = "Read computed CSS box-shadow on elevated surfaces and compare offset-x, offset-y, blur, spread, and colour against shadow."
+measure = "surface.box_shadow"
+tool = ""
+kept = "Elevated surface shadow parameters match the entry's shadow specification."
+reason = "off_style"
+
+[[check]]
+field = "space-base"
+who = "code"
+how = "Extract padding and gap dimensions in px and verify they share space-base as base unit (or match token)."
+measure = "layout.space_base"
+tool = ""
+kept = "Layout spacing values derive from space-base."
+reason = "safe_area"
+
+[[check]]
+field = "space-steps"
+who = "code"
+how = "Divide layout spacing tokens by space-base and verify the ordered multipliers match space-steps (or integer multiples of space-base when unset)."
+measure = "layout.space_steps"
+tool = ""
+kept = "Spacing steps match the entry's space-steps multipliers."
+reason = "safe_area"

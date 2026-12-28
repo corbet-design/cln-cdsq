@@ -1,0 +1,203 @@
+# Checks for cdsb/form.toml (brand), in field order.
+contract = 1
+category = "brand"
+
+[[check]]
+field = "character"
+who = "person"
+how = "Inspect the finished work blind without seeing the entry name and check whether the listed character adjectives, strongest first, honestly describe the impression."
+ask = "Does the work plainly embody the brand adjectives in character?"
+kept = "The blind reviewer judges that the work carries the listed brand character traits."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "model"
+how = "Examine the work for the single defining cue or rule of combination named in signature that separates this brand from peers."
+ask = "Is the brand's defining signature cue visibly present?"
+kept = "The signature brand cue is unmistakable without needing a caption."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Scan text, visuals, marks, and backgrounds against every prohibited trait, ground, or mark misuse listed in never."
+ask = "Is the work completely free of every banned trait or treatment in never?"
+kept = "None of the prohibitions listed in never appears in the work."
+reason = "off_brief"
+
+# Source: CIELAB Delta E perceptual colour distance (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "accent"
+who = "code"
+how = "Read accent fills, marks, or primary highlights from CSS/SVG or raster mask and compare sRGB hex against accent (Delta E <= 2 on rasterized output)."
+measure = "colour.srgb"
+tool = ""
+kept = "Signature accent elements match the entry's accent hex value."
+reason = "palette"
+
+# Source: CIELAB Delta E perceptual colour distance (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "ground"
+who = "code"
+how = "Read the primary background colour from CSS/SVG tokens or background pixels and compare sRGB hex against ground (Delta E <= 2 on raster)."
+measure = "colour.srgb"
+tool = ""
+kept = "Primary background colour matches the entry's ground hex value."
+reason = "palette"
+
+# Source: CIELAB Delta E perceptual colour distance (https://en.wikipedia.org/wiki/CIELAB_color_space)
+[[check]]
+field = "ink"
+who = "code"
+how = "Read the primary foreground text and line colour from CSS/SVG or glyph cores and compare sRGB hex against ink (Delta E <= 2 on raster)."
+measure = "colour.srgb"
+tool = ""
+kept = "Primary foreground text and lines match the entry's ink hex value."
+reason = "palette"
+
+[[check]]
+field = "palette"
+who = "code"
+how = "Extract all additional brand swatch colours from CSS/SVG or quantised regions and verify each matches an entry in palette."
+measure = "colour.palette"
+tool = ""
+kept = "Every supporting brand colour belongs to the approved hex list."
+reason = "palette"
+
+[[check]]
+field = "accent-discipline"
+who = "model"
+how = "Count distinct accent hues visible in a single composition and compare against none, single, paired, or multi."
+ask = "Does the composition stay within the allowed number of accent hues?"
+kept = "Visible accent hue count follows accent-discipline."
+reason = "palette"
+
+[[check]]
+field = "polarity"
+who = "code"
+how = "Compare background luminance against ink luminance (light: high ground luminance > ink luminance; dark: low ground luminance < ink luminance; substrate: transparent alpha or unprinted surface with omitted ground)."
+measure = "colour.polarity"
+tool = ""
+kept = "Ground polarity matches light, dark, or substrate."
+reason = "palette"
+
+[[check]]
+field = "mark-form"
+who = "model"
+how = "Examine the primary brand mark alone and classify its structure (wordmark, monogram, pictorial, abstract, combination, emblem, dynamic, or none)."
+ask = "Does the rendered mark have the structural form specified in mark-form?"
+kept = "Visual structure of the mark matches mark-form."
+reason = "mark"
+
+[[check]]
+field = "mark-rendering"
+who = "model"
+how = "Inspect the mark's strokes, fills, and shading at 100% zoom and classify as flat-fill, monoline, mixed, gradient, or dimensional."
+ask = "Does the graphic construction of the mark match mark-rendering?"
+kept = "Rendered paint and line construction match mark-rendering."
+reason = "mark"
+
+[[check]]
+field = "mark-frame"
+who = "model"
+how = "Inspect the boundary around the mark to verify whether it sits bare or inside a square, rounded-square, rectangle, or circle tile."
+ask = "Does the mark framing match mark-frame?"
+kept = "Framing around the mark matches mark-frame."
+reason = "mark"
+
+[[check]]
+field = "mark-variants"
+who = "model"
+how = "Check the mark lockup chosen for the slot (horizontal, stacked, wordmark, or icon) against the approved mark-variants list."
+ask = "Is the shown mark one of the approved mark-variants suited to its slot?"
+kept = "Used lockup variant is listed in mark-variants and fits the slot."
+reason = "mark"
+
+[[check]]
+field = "mark-colour-modes"
+who = "model"
+how = "Check whether the mark renders in an approved colour mode (full-colour, light, dark, or monochrome) for its background."
+ask = "Does the mark render in an approved mode from mark-colour-modes?"
+kept = "Mark colour mode matches mark-colour-modes and contrasts cleanly with the ground."
+reason = "mark"
+
+[[check]]
+field = "clear-space"
+who = "model"
+how = "Measure the mark's bounding-box height and the closest surrounding element or edge on all four sides; divide minimum gap by mark height."
+ask = "Is the empty margin around the mark at least clear-space times the mark height?"
+kept = "Every side keeps at least clear-space mark heights of unobstructed space."
+reason = "safe_area"
+
+[[check]]
+field = "min-size-px"
+who = "code"
+how = "Read the rendered bounding-box height of the mark in CSS/raster pixels and verify it is >= min-size-px."
+measure = "mark.min_size_px"
+tool = ""
+kept = "Rendered mark height in pixels is at least min-size-px."
+reason = "mark"
+
+[[check]]
+field = "min-size-mm"
+who = "code"
+how = "Read the physical print height of the mark in millimetres (PDF/print box) and verify it is >= min-size-mm."
+measure = "mark.min_size_mm"
+tool = ""
+kept = "Physical mark height in millimetres is at least min-size-mm."
+reason = "mark"
+
+[[check]]
+field = "display-face"
+who = "code"
+how = "Inspect computed font-family on display headings/wordmarks in DOM/PDF/SVG metadata and verify it resolves to display-face."
+measure = "type.font_family"
+tool = ""
+kept = "Headlines and wordmarks use display-face."
+reason = "type"
+
+[[check]]
+field = "body-face"
+who = "code"
+how = "Inspect computed font-family on body copy in DOM/PDF/SVG metadata and verify it resolves to body-face."
+measure = "type.font_family"
+tool = ""
+kept = "Running prose and UI copy use body-face."
+reason = "type"
+
+[[check]]
+field = "mono-face"
+who = "code"
+how = "Inspect computed font-family on labels, stamps, and code blocks in DOM/PDF/SVG metadata and verify it resolves to mono-face."
+measure = "type.font_family"
+tool = ""
+kept = "Monospace slots use mono-face."
+reason = "type"
+
+[[check]]
+field = "display-name"
+who = "code"
+how = "Extract brand name text from DOM/PDF/SVG headings, wordmarks, and metadata (or OCR on raster) and match exact spelling and capitalisation against display-name."
+measure = "text.exact_match"
+tool = ""
+kept = "Every instance of the full brand name matches display-name verbatim."
+reason = "text_wrong"
+
+[[check]]
+field = "slogan"
+who = "code"
+how = "Extract tagline text from DOM/PDF/SVG/metadata (or OCR on raster) and match exact wording and punctuation against slogan."
+measure = "text.exact_match"
+tool = ""
+kept = "Shown slogan matches the entry verbatim without paraphrase."
+reason = "text_wrong"
+
+[[check]]
+field = "short-name"
+who = "code"
+how = "Extract compact brand text from tight slots (favicons, badges, headers, footers) and match exact spelling against short-name."
+measure = "text.exact_match"
+tool = ""
+kept = "Compact slots use the exact short-name spelling and form."
+reason = "text_wrong"

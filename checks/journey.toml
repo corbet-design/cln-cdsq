@@ -1,0 +1,200 @@
+# Checks for cdsj/form.toml (journey), in field + part_field order.
+contract = 1
+category = "journey"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Walk through the implemented journey end to end and compare how the experience feels against the listed character adjectives."
+ask = "Does travelling the path feel like the adjectives in character?"
+kept = "Journey feel matches the entry's character traits."
+reason = ""
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Walk through the journey blind and verify whether the defining turn, safeguard, or peak-end moment named in signature lands memorably."
+ask = "Does the defining signature moment of this journey land as described?"
+kept = "Reviewer clearly experiences the signature turn or safeguard."
+reason = ""
+
+[[check]]
+field = "never"
+who = "model"
+how = "Test every step, gate, and exit against each prohibition in never (such as gating before proof or dropping unsaved input)."
+ask = "Is the path completely free of every forbidden friction or failure in never?"
+kept = "Zero violations of any item in never occur along the journey."
+reason = "off_brief"
+
+[[check]]
+field = "actor"
+who = "model"
+how = "Inspect the journey steps and prompts against the named actor and what they bring to it, verifying every step fits that role without missing prerequisites."
+ask = "Does the journey fit the actor and what they bring to it?"
+kept = "Every step makes sense for the named actor without assuming missing skills or roles."
+reason = ""
+
+[[check]]
+field = "trigger"
+who = "model"
+how = "Inspect the opening entry point and check that it naturally starts from the need or event described in trigger."
+ask = "Does the journey begin from the trigger described in the entry?"
+kept = "Entry point matches trigger."
+reason = ""
+
+[[check]]
+field = "goal"
+who = "model"
+how = "Follow the journey to the end and verify the final delivered outcome matches goal."
+ask = "Does completing the path deliver the actor's goal?"
+kept = "Final outcome matches the entry's goal."
+reason = ""
+
+[[check]]
+field = "scope"
+who = "model"
+how = "Review total span, channels, and return visits across the path to verify flow, episode, or lifecycle scope."
+ask = "Does the journey stay within the time and touchpoint scope (flow, episode, or lifecycle)?"
+kept = "Touchpoints and span match scope."
+reason = ""
+
+[[check]]
+field = "ordering"
+who = "model"
+how = "Test step transitions against strict, sequential, or free rules."
+ask = "Do transitions between steps enforce the ordering rule?"
+kept = "Step sequencing obeys strict, sequential, or free."
+reason = ""
+
+# Source: W3C COGA — Making Content Usable (https://www.w3.org/TR/coga-usable/)
+[[check]]
+field = "progress-cue"
+who = "model"
+how = "Inspect each step view for position indicators against none, count, steps, or bar."
+ask = "Does step progress display match progress-cue?"
+kept = "Progress and step orientation match the entry."
+reason = ""
+
+# Source: W3C COGA 4.5.2 — Going back (https://www.w3.org/TR/coga-usable/)
+[[check]]
+field = "backtracking"
+who = "person"
+how = "Navigate backward from later steps and verify free editing, confirmation warning, or locked one-way behaviour."
+ask = "Does going back to earlier steps behave according to backtracking?"
+kept = "Back navigation matches free, confirm, or locked without silent data loss."
+reason = ""
+
+# Source: W3C COGA 4.5.9 — Avoiding data loss (https://www.w3.org/TR/coga-usable/)
+[[check]]
+field = "persistence"
+who = "person"
+how = "Leave mid-way and return in the same session and in a new session to test discard, session, or saved resumption."
+ask = "Does mid-journey progress persist or clear according to persistence?"
+kept = "Progress retention on exit/return matches discard, session, or saved."
+reason = ""
+
+[[check]]
+field = "prerequisites"
+who = "model"
+how = "Check step 1 against listed prerequisites to verify they are stated upfront and nothing unlisted is suddenly required later."
+ask = "Are all required prerequisites declared before step 1 with no surprise gates later?"
+kept = "Prerequisites match the entry and nothing hidden blocks later steps."
+reason = ""
+
+[[check]]
+field = "time-budget"
+who = "person"
+how = "Time a realistic walkthrough from trigger to goal and compare elapsed minutes against time-budget."
+ask = "Can the actor complete the journey within time-budget minutes?"
+kept = "Observed end-to-end completion time stays within time-budget."
+reason = ""
+
+[[check]]
+field = "abandon-rule"
+who = "person"
+how = "Stop before the goal and observe whether the flow stays quiet, offers a save-link, sends a follow-up, or offers handoff."
+ask = "When the actor stops early, does the journey respond according to abandon-rule?"
+kept = "Abandonment handling matches quiet, save-link, follow-up, or handoff."
+reason = ""
+
+# --- Per-part fields ---
+
+[[check]]
+field = "stage"
+who = "model"
+how = "Check each step's purpose against its declared stage (discover, evaluate, enter, do, wait, confirm, arrive, or recover)."
+ask = "Does each step serve the journey stage assigned to it?"
+kept = "Every step matches its declared stage."
+reason = ""
+
+[[check]]
+field = "channel"
+who = "model"
+how = "Verify the real surface or medium where each step takes place (web, app, cli, mail, chat, voice, print, or in-person)."
+ask = "Does each step take place on the channel listed in the journey?"
+kept = "Step touchpoint surfaces match channel."
+reason = ""
+
+[[check]]
+field = "user-action"
+who = "model"
+how = "Inspect what the actor is asked to do at each step and compare against user-action."
+ask = "Does each step ask the actor for the action described in user-action?"
+kept = "Actor actions match each part's user-action."
+reason = ""
+
+[[check]]
+field = "system-response"
+who = "model"
+how = "Inspect what the service, UI, or contact returns immediately after the actor's action and compare against system-response."
+ask = "Does the frontstage response or artifact at each step match system-response?"
+kept = "Visible responses and artifacts match system-response."
+reason = ""
+
+[[check]]
+field = "required"
+who = "model"
+how = "Test skipping each active step to verify whether required blocks progress or optional skips cleanly."
+ask = "Does step optionality follow required or optional?"
+kept = "Step gating obeys required or optional."
+reason = ""
+
+[[check]]
+field = "when"
+who = "model"
+how = "Test both true and false branches of conditional/branching triggers to verify each step activates only under its when condition."
+ask = "Does each conditional step appear if and only if its when condition holds?"
+kept = "Step activation matches when."
+reason = ""
+
+[[check]]
+field = "choices"
+who = "model"
+how = "Inspect on-path branches offered at each step and verify every listed choice leads to its named target part."
+ask = "Do on-path choices at each step match choices and route to the right target parts?"
+kept = "Offered options and branch targets match choices."
+reason = ""
+
+[[check]]
+field = "exits"
+who = "model"
+how = "Test step-specific pause, detour, or exit paths against those listed in exits."
+ask = "Are the step-specific pause, detour, and exit options in exits available and working?"
+kept = "Step-level exits match the entry."
+reason = ""
+
+[[check]]
+field = "mindset"
+who = "person"
+how = "Read each step from the actor's viewpoint and check whether its content directly answers the question or doubt named in mindset."
+ask = "Does the step resolve the question or doubt in mindset?"
+kept = "Reviewer confirms the step answers the actor's mindset question."
+reason = ""
+
+[[check]]
+field = "feeling"
+who = "person"
+how = "Rate the emotional takeaway after each step (especially peak and final steps) and compare against feeling."
+ask = "Does the step leave the actor feeling as intended by feeling?"
+kept = "Observed emotional state aligns with feeling without friction or anxiety."
+reason = ""

@@ -1,0 +1,205 @@
+# Checks for cdsm/form.toml (motion), in field order.
+contract = 1
+category = "motion"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Watch the animated work at normal speed and evaluate its movement feel against the adjectives listed in character, strongest first."
+ask = "Does the movement feel carry the adjectives in character?"
+kept = "Overall motion character matches the entry's adjectives."
+reason = ""
+
+# Source: ITU-T P.910 / blind playback inspection (https://www.itu.int/rec/T-REC-P.910/en)
+[[check]]
+field = "signature"
+who = "person"
+how = "Watch the clip blind without audio or captions and check whether the single defining motion habit named in signature stands out."
+ask = "Is the defining motion trait in signature clearly recognisable?"
+kept = "The blind viewer recognises the signature movement."
+reason = ""
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect transitions, camera moves, curves, and holds against every prohibited motion habit listed in never."
+ask = "Is the motion completely free of every banned movement or effect in never?"
+kept = "Zero forbidden motion behaviours from never appear."
+reason = "off_brief"
+
+[[check]]
+field = "move-duration"
+who = "code"
+how = "Read animation duration from CSS/Web Animations/Lottie/keyframe specs or optical-flow start-to-rest timestamps and check it lies inside [min, max] milliseconds."
+measure = "motion.move_duration"
+tool = ""
+kept = "Element transition lengths lie inside move-duration in milliseconds."
+reason = ""
+
+[[check]]
+field = "motion-pace"
+who = "model"
+how = "Watch moving subjects and scene elements across active frames to judge whether motion speed is subtle, measured, or brisk."
+ask = "Does subject and scene movement speed match subtle, measured, or brisk?"
+kept = "Active movement pace matches motion-pace."
+reason = ""
+
+[[check]]
+field = "time-scale"
+who = "model"
+how = "Watch physical motion against natural speed to classify real-time (1x), slow-motion, or time-lapse."
+ask = "Does the rate at which time passes in the clip match time-scale?"
+kept = "Time progression matches real-time, slow-motion, or time-lapse."
+reason = ""
+
+[[check]]
+field = "easing"
+who = "model"
+how = "Watch element starts and stops to judge whether velocity follows linear, ease-out, ease-in, ease-in-out, spring, or stepped motion."
+ask = "Do velocity curves from start to rest match the entry's easing?"
+kept = "Acceleration and deceleration feel matches easing."
+reason = ""
+
+[[check]]
+field = "stillness"
+who = "model"
+how = "Sample frame motion energy over time to judge the proportion of unmoving holds between movements (none, brief, measured, or dominant)."
+ask = "Does the amount of unmoving pause between movements match stillness?"
+kept = "Holds and breathing room match the entry's stillness."
+reason = ""
+
+[[check]]
+field = "cadence"
+who = "code"
+how = "Measure inter-frame pixel/pose difference across consecutive render frames to count how many frames each drawn pose holds (ones, twos, threes, or fours)."
+measure = "video.cadence"
+tool = ""
+kept = "Pose step holds match the entry's cadence."
+reason = ""
+
+[[check]]
+field = "weight"
+who = "person"
+how = "Watch acceleration, deceleration, and impact settling to judge perceived physical mass (light/buoyant vs grounded/heavy Laban Weight Effort)."
+ask = "Does the perceived physical mass and force behind moves match weight?"
+kept = "Apparent weight and momentum match the entry."
+reason = ""
+
+[[check]]
+field = "reveal"
+who = "model"
+how = "Observe how elements, titles, and graphics appear and vanish within views against the approved reveal mechanisms (cut, fade, slide, scale, mask, draw)."
+ask = "Do elements enter and leave using only mechanisms listed in reveal?"
+kept = "Element reveal types match the entry."
+reason = ""
+
+[[check]]
+field = "path"
+who = "model"
+how = "Track moving objects across frames to verify straight grid axes (linear), curved arcs, circular orbits, or axial spin."
+ask = "Do moving objects travel along the trajectories listed in path?"
+kept = "Motion trajectories follow the listed path shapes."
+reason = ""
+
+[[check]]
+field = "overshoot"
+who = "model"
+how = "Watch elements arrive at rest for clean damping (none), slight follow-through (subtle), rebound (bouncy), or oscillation (elastic)."
+ask = "Do moving elements settle on arrival as described by overshoot?"
+kept = "Arrival settle behaviour matches the entry."
+reason = ""
+
+[[check]]
+field = "anticipation"
+who = "model"
+how = "Watch the first 2–5 frames before major moves for reverse wind-up (none, subtle, or pronounced)."
+ask = "Does preparatory counter-movement before main actions match anticipation?"
+kept = "Pre-action wind-up matches none, subtle, or pronounced."
+reason = ""
+
+[[check]]
+field = "squash-stretch"
+who = "model"
+how = "Inspect moving shapes during rapid acceleration and impact for rigid geometry (none), subtle flex, or expressive cartoon deformation."
+ask = "Does shape deformation under acceleration or impact match squash-stretch?"
+kept = "Volume deformation matches none, subtle, or expressive."
+reason = ""
+
+[[check]]
+field = "stagger"
+who = "code"
+how = "Read per-element start delays in CSS/Web Animations/Lottie/timeline tracks or frame onsets and verify inter-item delay matches stagger in milliseconds."
+measure = "motion.stagger"
+tool = ""
+kept = "Stagger delay between sequenced items matches stagger."
+reason = ""
+
+[[check]]
+field = "loop"
+who = "code"
+how = "Read animation iteration/direction metadata (or compare start/end cycles) to verify once, loop, or alternate."
+measure = "motion.loop"
+tool = ""
+kept = "Repeat behaviour and loop seam match the entry."
+reason = ""
+
+# Source: Shot transition detection (https://en.wikipedia.org/wiki/Shot_transition_detection)
+[[check]]
+field = "shot-duration"
+who = "code"
+how = "Detect shot cut timestamps (via timeline/EDL or inter-frame histogram/SSIM discontinuity) and measure elapsed seconds per shot."
+measure = "video.shot_duration"
+tool = ""
+kept = "Shot durations lie inside the entry's [min, max] second range."
+reason = ""
+
+[[check]]
+field = "cut-rhythm"
+who = "code"
+how = "Measure inter-cut shot duration sequence from EDL or shot-boundary timestamps to classify continuous (0 cuts), steady, varied, accelerating, or punctuated."
+measure = "video.cut_rhythm"
+tool = ""
+kept = "Shot-to-shot pacing matches the entry."
+reason = ""
+
+[[check]]
+field = "transition"
+who = "model"
+how = "Inspect every scene or slide boundary to verify the transition type (cut, dissolve, fade, slide, wipe, match, zoom-through, or morph)."
+ask = "Do transitions between shots or views use the mechanism in transition?"
+kept = "Scene transitions match the entry without unapproved effects."
+reason = ""
+
+[[check]]
+field = "audio-sync"
+who = "code"
+how = "Compare shot-cut timestamps against audio onset/beat/speech-boundary timestamps in the timeline or waveform to classify independent, hard-sync, split-edit, beat-locked, or speech-paced."
+measure = "video.audio_sync"
+tool = ""
+kept = "Audio-visual cut alignment matches the entry."
+reason = ""
+
+# Source: Optical flow / camera vs object motion (https://en.wikipedia.org/wiki/Optical_flow)
+[[check]]
+field = "camera-move"
+who = "model"
+how = "Analyze global background optical flow and framing across shots to classify camera movements (static, viewer-led, pan, tilt, roll, dolly, truck, pedestal, tracking, orbit, crane, zoom, dolly-zoom, or drift)."
+ask = "Do shots use only the camera movements allowed in camera-move?"
+kept = "Observed camera motions belong to the entry's camera-move list."
+reason = ""
+
+[[check]]
+field = "camera-pace"
+who = "model"
+how = "Judge the angular or linear speed of camera moves (creep, slow, measured, brisk, or whip; skip when static/viewer-led)."
+ask = "Does camera movement speed match camera-pace?"
+kept = "Camera travel speed fits the entry."
+reason = ""
+
+[[check]]
+field = "steadiness"
+who = "model"
+how = "Inspect static background lines and high-frequency jitter across shots for rigid stability, fluid stabilised glide, organic handheld breathing, or urgent shaky jitter."
+ask = "Does camera steadiness match rigid, stabilised, handheld, or shaky?"
+kept = "Viewpoint stability matches the entry."
+reason = ""

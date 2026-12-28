@@ -1,0 +1,237 @@
+# Checks for cdss/form.toml (story), in field + part_field order.
+contract = 1
+category = "story"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Read or watch the finished story and evaluate its dramatic temperament and emotional feel against character, strongest first."
+ask = "Does the story carry the dramatic adjectives listed in character?"
+kept = "Overall dramatic feel matches character."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Read or watch the story blind and check whether the defining hook, premise, or turn named in signature lands memorably."
+ask = "Does the story's defining signature turn or premise stand out?"
+kept = "Reader/viewer recognises the signature narrative hook."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Review plot, characters, dialogue, and factual claims against every boundary, taboo, or forbidden trope in never."
+ask = "Is the story completely free of every forbidden invention, trope, or boundary breach in never?"
+kept = "Zero violations of never appear in the story."
+reason = "off_brief"
+
+[[check]]
+field = "characters"
+who = "model"
+how = "Extract all acting characters or forces from the work and check their roles, goals, and stances against characters."
+ask = "Do the characters/forces and what each wants match characters?"
+kept = "Named characters and motivations match the entry."
+reason = "off_brief"
+
+[[check]]
+field = "conflict"
+who = "model"
+how = "Identify the central tension or opposing force driving events in the work and compare against conflict."
+ask = "Is the plot driven by the central conflict described in the entry?"
+kept = "Core opposing tension matches conflict."
+reason = "off_style"
+
+[[check]]
+field = "stakes"
+who = "model"
+how = "Check what the narrative establishes is won on success or lost on failure and compare against stakes."
+ask = "Are the stakes clear and consistent with stakes?"
+kept = "Risks and potential gains match the entry."
+reason = "off_style"
+
+[[check]]
+field = "change"
+who = "model"
+how = "Compare the state of the characters and world at the opening vs the closing and verify the resolution matches change."
+ask = "Does the ending arrive at the state change described in change?"
+kept = "End-to-start transformation matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "grounding"
+who = "person"
+how = "Verify factual accuracy and attribution against source records when grounding is factual, dramatized, or composite (or confirm fictional framing when invented)."
+ask = "Does the story respect the factual/fictional boundary set in grounding?"
+kept = "No invented facts appear in factual retellings; composite/dramatized/invented bounds are honoured."
+reason = "off_brief"
+
+[[check]]
+field = "setting"
+who = "model"
+how = "Extract time and place cues across the narrative and compare against setting."
+ask = "Do the time, place, and world details match setting?"
+kept = "Spatial and temporal setting matches the entry without anachronism or drift."
+reason = "off_style"
+
+[[check]]
+field = "audience"
+who = "model"
+how = "Check what background knowledge the narrative assumes or explains against the intended audience in audience."
+ask = "Is the telling pitched to the audience and background named in audience?"
+kept = "Assumed knowledge and framing fit the target audience."
+reason = "off_brief"
+
+[[check]]
+field = "theme"
+who = "model"
+how = "After reading/watching the whole story, state the underlying point carried away and compare against theme."
+ask = "Does the finished story convey the theme named in the entry?"
+kept = "Takeaway underlying idea aligns with theme."
+reason = "off_style"
+
+[[check]]
+field = "genre"
+who = "model"
+how = "Classify the story's narrative tradition and dramatic mode (origin, case-study, parable, fable, adventure, mystery, drama, comedy, tragedy) and compare against genre."
+ask = "Do the tone, stakes, and conventions fit the genres listed in genre?"
+kept = "Story conventions align with the listed genre values."
+reason = "off_style"
+
+[[check]]
+field = "arc"
+who = "model"
+how = "Map turning points from opening to resolution against three-act, heros-journey, freytag-pyramid, kishotenketsu, problem-transformation, or episodic."
+ask = "Does the overall plot shape follow the structure named in arc?"
+kept = "Turning-point progression matches the specified dramatic arc."
+reason = "off_style"
+
+[[check]]
+field = "chronology"
+who = "model"
+how = "Compare story-event order against telling order to verify linear, in-medias-res, frame, or nonlinear anachronies."
+ask = "Are events ordered in the telling according to chronology?"
+kept = "Discourse order matches linear, in-medias-res, frame, or nonlinear."
+reason = "off_style"
+
+[[check]]
+field = "focalization"
+who = "model"
+how = "Check whose thoughts, perceptions, and restricted knowledge are revealed across the telling against omniscient, internal-single, internal-variable, internal-multiple, or external."
+ask = "Does the narrative filter information according to focalization?"
+kept = "Perspective access stays within the chosen focalization rule."
+reason = "off_style"
+
+[[check]]
+field = "focalizer"
+who = "model"
+how = "Verify which character's perception anchors scenes (unless overridden by a beat's part-focalizer)."
+ask = "Is perception anchored on the character named in focalizer (where not overridden)?"
+kept = "Perspective stays anchored to the specified focalizer."
+reason = "off_style"
+
+[[check]]
+field = "narrator"
+who = "model"
+how = "Identify the teller's structural position relative to the storyworld (participant, outside, audience-as-actor, or multiple)."
+ask = "Does the teller's structural position match narrator?"
+kept = "Narrator position stays consistent with participant, outside, audience-as-actor, or multiple."
+reason = "off_style"
+
+[[check]]
+field = "teller"
+who = "model"
+how = "When narrator is participant or frame-bound, verify which character or figure speaks as the default teller (unless overridden by part-teller)."
+ask = "Does the default speaking narrator match teller?"
+kept = "Default teller voice matches teller."
+reason = "off_style"
+
+[[check]]
+field = "ending"
+who = "model"
+how = "Inspect the final beat and resolution against resolved, bittersweet, open, twist, or circular."
+ask = "Does the central tension close in the manner named by ending?"
+kept = "Closing shape matches the entry's ending."
+reason = "off_style"
+
+# --- Per-part fields ---
+
+[[check]]
+field = "turn"
+who = "model"
+how = "Check the structural plot function of each beat against setup, inciting, development, turning-point, shift, escalation, setback, climax, resolution, or vignette."
+ask = "Does each beat perform the plot turn assigned to it?"
+kept = "Every beat serves its declared turn function."
+reason = "off_style"
+
+[[check]]
+field = "who"
+who = "model"
+how = "List acting characters/forces in each beat and compare against that part's who list."
+ask = "Do the characters/forces listed in who appear and act in this beat?"
+kept = "Beat participants match the part's who list."
+reason = "off_brief"
+
+[[check]]
+field = "goal"
+who = "model"
+how = "Identify what the acting character tries to achieve in each beat and compare against goal."
+ask = "Is the character's immediate objective in each beat clear and aligned with goal?"
+kept = "Beat goal matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "obstacle"
+who = "model"
+how = "Identify what opposes or blocks the character in each beat and compare against obstacle."
+ask = "Does each beat present the obstacle or resistance specified?"
+kept = "Beat conflict/resistance matches obstacle."
+reason = "off_style"
+
+[[check]]
+field = "outcome"
+who = "model"
+how = "Compare the beat's end state against its start state and verify the state change matches outcome."
+ask = "Does each beat end with the change of state described in outcome?"
+kept = "End-of-beat state change matches outcome."
+reason = "off_style"
+
+[[check]]
+field = "plotline"
+who = "model"
+how = "Verify which plotline, thread, or narrative frame each beat advances when timelines or stories interleave."
+ask = "Does each part belong cleanly to its declared plotline?"
+kept = "Interleaved scenes track their assigned plotline coherently."
+reason = "off_style"
+
+[[check]]
+field = "place"
+who = "model"
+how = "Check the scene location of each beat against its declared place (or whole-story setting when omitted)."
+ask = "Does each beat occur in the place specified?"
+kept = "Scene location matches the part's place."
+reason = "off_style"
+
+[[check]]
+field = "time"
+who = "model"
+how = "Check temporal markers and sequence relative to adjacent beats against the part's time note."
+ask = "Does each beat sit at the relative time specified in time?"
+kept = "Temporal placement matches the part's time note."
+reason = "off_style"
+
+[[check]]
+field = "part-focalizer"
+who = "model"
+how = "When a beat specifies part-focalizer, verify perception in that beat filters cleanly through the named character."
+ask = "Does any beat with a part-focalizer override filter perception through that character?"
+kept = "Per-beat focalizer overrides are respected without head-hopping."
+reason = "off_style"
+
+[[check]]
+field = "part-teller"
+who = "model"
+how = "When narrator is multiple or a frame shifts teller, verify the beat is spoken by the character named in part-teller."
+ask = "Does any beat with a part-teller override speak in that teller's voice?"
+kept = "Per-beat narrator handoffs match part-teller."
+reason = "off_style"

@@ -1,0 +1,244 @@
+# Checks for cdsd/form.toml (deck), in field order.
+contract = 1
+category = "deck"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect representative slides across the deck and compare visual and editorial feel against the listed character adjectives."
+ask = "Do the slides carry the visual and editorial character listed in character?"
+kept = "Overall slide feel matches the entry's character adjectives."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Flip through the deck at glance speed (1–2 s per slide) and verify the single visible hallmark named in signature stands out."
+ask = "Is the deck's defining visual signature recognisable at a glance?"
+kept = "Reviewer recognises the signature trait across the deck."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Scan all slides for every prohibited pattern listed in never (such as multi-level bullets, wall-of-text prose, or unapproved decoration)."
+ask = "Is the deck completely free of every forbidden pattern in never?"
+kept = "Zero violations of any item in never appear across the deck."
+reason = "off_brief"
+
+# Source: Presentation Zen / Duarte (https://www.garrreynolds.com/design-tips/, https://www.duarte.com/blog/top-5-presentation-mistakes-everyone-makes/)
+[[check]]
+field = "delivery"
+who = "model"
+how = "Inspect text fullness and visual autonomy across slides against performed, shared, read, or glance."
+ask = "Does the balance of cues, prose, and visuals fit the delivery mode?"
+kept = "Slide density matches the intended delivery mode."
+reason = "off_style"
+
+[[check]]
+field = "aspect"
+who = "code"
+how = "Read slide width and height from deck metadata or rendered slide frames and compare width / height against the aspect preset (skip ratio lock when aspect = \"fluid\")."
+measure = "image.aspect"
+tool = ""
+kept = "Slide dimensions match the entry's aspect ratio within 1% (or expand vertically when fluid)."
+reason = "dimensions"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare slide ground, ink, accent, typefaces, spacing tokens, and corner rules against the referenced cdsl look entry."
+ask = "Do slide colours, type, spacing, and corners follow the referenced look?"
+kept = "Visual styling matches the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "polarity"
+who = "code"
+how = "Measure background luminance of each slide frame (light vs dark) and compare against light, dark, or mixed."
+measure = "colour.polarity"
+tool = ""
+kept = "Every slide matches light or dark (or alternates purposefully when mixed)."
+reason = "palette"
+
+# Source: Assertion-Evidence approach (https://www.assertion-evidence.com/)
+[[check]]
+field = "title-role"
+who = "model"
+how = "Read every slide title across the deck and classify whether it states a sentence claim (action), noun phrase (topic), 2–5 word cue (cue), or is omitted (none)."
+ask = "Do slide titles fulfill the role specified by title-role?"
+kept = "At least 90% of content slides follow title-role consistently."
+reason = "off_style"
+
+# Source: Presentation Zen empty space (https://www.garrreynolds.com/design-tips/)
+[[check]]
+field = "whitespace"
+who = "code"
+how = "Compute the fraction of uninked background-coloured pixels (or unallocated layout box area) on standard content slides as a percentage of total slide area."
+measure = "layout.whitespace_ratio"
+tool = ""
+kept = "Mean uninked slide area meets or exceeds whitespace percent."
+reason = "off_style"
+
+[[check]]
+field = "margin-x"
+who = "code"
+how = "Measure minimum horizontal distance from left/right slide edges to any content or frame box and divide by slide width * 100."
+measure = "layout.margin"
+tool = ""
+kept = "Horizontal margins are at least margin-x percent of slide width."
+reason = "safe_area"
+
+[[check]]
+field = "margin-y"
+who = "code"
+how = "Measure minimum vertical distance from top/bottom slide edges to any content or frame box and divide by slide height * 100."
+measure = "layout.margin"
+tool = ""
+kept = "Vertical margins are at least margin-y percent of slide height."
+reason = "safe_area"
+
+[[check]]
+field = "alignment"
+who = "model"
+how = "Inspect content placement across body and special slides against top-start, centred, optical-centre, bottom, asymmetric, or by-kind."
+ask = "Is slide content anchored according to alignment?"
+kept = "Content positioning matches the entry's alignment rule."
+reason = "off_style"
+
+[[check]]
+field = "media-fit"
+who = "model"
+how = "Inspect slides containing photographs or full visuals to verify framed, split, full-bleed, or mixed placement."
+ask = "Do photos and full visuals sit inside the frame according to media-fit?"
+kept = "Visual framing matches media-fit."
+reason = "off_style"
+
+[[check]]
+field = "accent-use"
+who = "model"
+how = "Inspect how accent colour is applied on standard slides (focal-only, structural, or expressive)."
+ask = "Is the accent colour rationed according to accent-use?"
+kept = "Accent restraint matches focal-only, structural, or expressive."
+reason = "palette"
+
+# Source: 5/5/5 Rule (https://decksyai.com/blog/the-5-5-5-rule-in-powerpoint/)
+[[check]]
+field = "max-lines"
+who = "code"
+how = "Count visible cue lines or list items per slide (excluding running chrome) and take the maximum across content slides."
+measure = "text.max_lines"
+tool = ""
+kept = "No slide exceeds max-lines cue lines or bullets."
+reason = "off_style"
+
+# Source: 5/5/5 Rule (https://decksyai.com/blog/the-5-5-5-rule-in-powerpoint/)
+[[check]]
+field = "words-per-line"
+who = "code"
+how = "Count words per rendered cue or bullet line on cue slides and compare against words-per-line."
+measure = "text.words_per_line"
+tool = ""
+kept = "Cue and bullet lines stay at or below words-per-line."
+reason = "off_style"
+
+# Source: 5/5/5 Rule (https://decksyai.com/blog/the-5-5-5-rule-in-powerpoint/)
+[[check]]
+field = "max-text-run"
+who = "code"
+how = "Tag each slide as text-only or visual/chart/diagram/pause and compute the longest consecutive run of text-only slides."
+measure = "deck.max_text_run"
+tool = ""
+kept = "No consecutive text-only slide run exceeds max-text-run."
+reason = "off_style"
+
+[[check]]
+field = "slide-focus"
+who = "model"
+how = "Read each slide's title and body to judge whether it holds one focal claim (strict), parallel peer points (grouped), or dense exhibit (dense)."
+ask = "Does each slide hold only the amount of focus allowed by slide-focus?"
+kept = "Slide density and focus match strict, grouped, or dense."
+reason = "off_style"
+
+[[check]]
+field = "min-body-size"
+who = "code"
+how = "Divide smallest body text height (in px or pt) on content slides by slide height * 100."
+measure = "type.min_size_ratio"
+tool = ""
+kept = "All body text is at least min-body-size percent of slide height."
+reason = "text_unreadable"
+
+[[check]]
+field = "title-to-body"
+who = "code"
+how = "Divide slide title font size by body font size on standard content slides."
+measure = "type.scale_ratio"
+tool = ""
+kept = "Title-to-body size ratio matches title-to-body within +/-10%."
+reason = "type"
+
+[[check]]
+field = "overflow"
+who = "code"
+how = "Check DOM/layout text bounding boxes against container dimensions (scrollHeight > clientHeight, clipped glyphs, or unexpected font-size shrink) and verify overflow policy (refuse, shrink, split, or scroll)."
+measure = "text.overflow"
+tool = ""
+kept = "No unintended text clipping or box collision occurs; overflow obeys the entry's rule."
+reason = "text_unreadable"
+
+[[check]]
+field = "chrome"
+who = "model"
+how = "Inspect headers, footers, progress bars, and edges on standard slides and list all recurring frame elements shown."
+ask = "Does running frame furniture match the elements listed in chrome?"
+kept = "Shown chrome items match the entry without unrequested clutter."
+reason = "off_style"
+
+[[check]]
+field = "bare-kinds"
+who = "model"
+how = "Inspect cover, section, statement, quote, image, video, blank, and end slides to verify running chrome is suppressed on every listed kind."
+ask = "Do all slide kinds in bare-kinds suppress running frame furniture?"
+kept = "Listed bare kinds appear without headers, footers, or slide numbers."
+reason = "off_style"
+
+[[check]]
+field = "mark-placement"
+who = "model"
+how = "Check cover, content, and closing slides for the cdsb brand mark and verify none, bookends, non-bare, or every-slide."
+ask = "Does the brand mark appear only in the slots allowed by mark-placement?"
+kept = "Brand mark placement matches none, bookends, non-bare, or every-slide."
+reason = "mark"
+
+[[check]]
+field = "slide-kinds"
+who = "model"
+how = "Inventory the structural layouts used across the deck and verify every slide uses an approved layout from slide-kinds."
+ask = "Does every slide follow one of the layouts listed in slide-kinds?"
+kept = "All slides map cleanly to listed slide-kinds."
+reason = "off_style"
+
+[[check]]
+field = "list-style"
+who = "model"
+how = "Inspect list slides to verify markers or separators match bullets, dashes, ruled-rows, numbered, cards, or plain."
+ask = "Are list items separated visually using list-style?"
+kept = "List formatting matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "stepping"
+who = "model"
+how = "Step through a multi-element slide in presentation view to observe whole, fixed-steps, or reflow-steps incremental reveal."
+ask = "Do slide parts reveal according to stepping without unintended reflow?"
+kept = "Step reveal behaviour matches the entry."
+reason = "off_style"
+
+[[check]]
+field = "notes"
+who = "model"
+how = "Read presenter notes attached to slides and compare density/purpose against none, cues, script, or read-appendix."
+ask = "Do speaker notes match the role and fullness specified in notes?"
+kept = "Presenter notes follow none, cues, script, or read-appendix."
+reason = "off_style"
