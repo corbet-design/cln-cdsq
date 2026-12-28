@@ -116,11 +116,11 @@ ask = "Does form validation appear at the moment set by validation-timing?"
 kept = "Validation timing matches on-submit, on-blur, after-first-error, or live."
 reason = ""
 
-# Source: NN/g 10 Usability Heuristics — Error prevention (https://www.nngroup.com/articles/ten-usability-heuristics/)
+# Source: NN/g 10 Usability Heuristics — Error prevention (https://www.nngroup.com/articles/ten-usability-heuristics/), wegoplace/scripts/first_focus_check.mjs:6-13 (MIT, NeedWright LLC)
 [[check]]
 field = "destructive-guard"
 who = "person"
-how = "Trigger an irreversible or destructive action and verify it guards via confirm-dialog, type-to-confirm, undo-toast, hold-to-confirm, or executes with none."
+how = "Trigger an irreversible or destructive action and verify it guards via confirm-dialog, two-step-inline, type-to-confirm, undo-toast, hold-to-confirm, or executes with none. When a sheet or popover opens, verify initial keyboard focus skips destructive buttons (.btn-danger, [data-destroys]) so pressing Enter cannot accidentally delete."
 ask = "Do destructive actions protect the user with the guard in destructive-guard?"
 kept = "Destructive safeguard matches the entry."
 reason = ""
@@ -184,6 +184,15 @@ ask = "Are errors surfaced with recovery guidance via the surfaces in error-reco
 kept = "Error surfacing and recovery controls match the entry."
 reason = ""
 
+# Source: W3C WCAG 2.2 SC 1.4.1 Use of Color, fleet/web/ds/tokens.css:195-202 (MIT, Imaginative Prompting)
+[[check]]
+field = "status-cues"
+who = "model"
+how = "Inspect success, warning, error, active, and paused indicators across screens and verify colour pairs with a glyph, explicit status word, or structural mark (never colour alone)."
+ask = "Do semantic states pair non-colour carriers with colour according to status-cues?"
+kept = "Every status indicator carries the non-colour cue named in status-cues."
+reason = "contrast"
+
 [[check]]
 field = "motion"
 who = "model"
@@ -219,10 +228,53 @@ tool = ""
 kept = "Every pointer target meets at least target-size px in both dimensions."
 reason = ""
 
+# Source: wegoplace/scripts/ds_theme_check.mjs:176-182 (MIT, NeedWright LLC)
 [[check]]
 field = "reduced-motion"
 who = "person"
-how = "Enable OS prefers-reduced-motion and trigger transitions, loaders, and drawers to verify none, opacity-only, or essential-only."
+how = "Enable OS prefers-reduced-motion and trigger transitions, loaders, and drawers to verify none, opacity-only, or essential-only; when disabled, verify transition-duration and transition-delay are 0s (not 0.01ms, which queues async transitions and skews layout reads)."
 ask = "When reduced motion is requested, do animations obey reduced-motion?"
 kept = "Reduced-motion mode removes non-essential motion as configured."
 reason = ""
+
+# --- Whole-work accessibility, phone layout, phone WebGL budget, and status-pair checks ---
+
+# Source: wegoplace/scripts/lib/axe.mjs:1-44 (MIT, NeedWright LLC)
+[[check]]
+field = "whole"
+who = "code"
+how = "Run automated WCAG 2.0/2.1/2.2 A/AA and aria-dialog-name DOM checks on rendered interactive views. Fail on serious or critical violations, log moderate or minor issues for review, and exclude incomplete checks."
+measure = "ui.a11y"
+tool = ""
+kept = "Rendered views pass automated WCAG A/AA and dialog-name checks with zero serious or critical violations."
+reason = ""
+
+# Source: wegoplace/scripts/lib/narrow.mjs:21-188, field_size_check.mjs:2-5, public/ds/controls.css:40,136-140 (MIT, NeedWright LLC); fleet/web/ds/parts.css:1649-1673 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Check narrow/phone layouts, safe-area insets, wrapped touch reach, focus order, and iOS auto-zoom protection. Inspect phone/tablet viewports (such as 320x568 top 20, 360x780, 844x390 landscape notch 47 + bottom 21, 667x375, 768x1024; narrow.mjs:21-40) for horizontal overflow (scrollWidth <= clientWidth), clipped text or chips without ellipsis, controls/words under safe-area insets, visual-vs-DOM flex/grid order reversals (order: or *-reverse; narrow.mjs:159-177), wrapped touch rows leaving non-overlapping hit clearance (via layout spacing or ::before/::after hit expansion; controls.css:40,136-140, parts.css:1649-1673), and computed font-size on visible inputs/selects/textareas. Starting bounds: 0 overflow/clip/notch/order mismatches, >= 44 px touch reach, >= 16 px input font-size."
+measure = "ui.phone_layout"
+tool = ""
+kept = "Phone and tablet viewports render without overflow, clipping, notch overlap, order reversals, cramped targets, or input zoom."
+reason = "safe_area"
+
+# Source: de-kat-windmill/tools/perf/budget.json:31-40, tools/perf/check.mjs:1-22 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Measure live phone rendering and payload budgets for interactive 3D/WebGL apps in quiet WebKit at 390x844 @3x. Walk all interactive views or camera paths and record peak draw calls, triangles, resident VRAM, initial reveal bytes/time at 20 Mbps, all-ready time, session bytes, and 95th-percentile rAF interval. Starting evidence from de-kat-windmill's 3D phone tour (budget.json:31-40; not universal web UI ceilings): <= 150 draws, <= 1,000,000 tris, <= 250 MB VRAM, <= 33 MB and <= 15 s reveal, <= 17 s all-ready, <= 60 MB session total, <= 20 ms p95 rAF."
+measure = "ui.phone_budget"
+tool = ""
+kept = "Interactive phone WebKit performance and payload stay within mobile budget."
+reason = "size"
+
+# Source: fleet/web/ds/tokens.css:195-202, parts.css:538 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Verify in DOM/styles that every status-coloured UI indicator (positive, warning, negative, info) pairs colour with at least one non-colour carrier (glyph, shape, or text word) matching status-cues. Starting bound: 0 colour-only status cues."
+measure = "ui.state_pair"
+tool = ""
+kept = "No status indicator relies on colour alone."
+reason = "contrast"

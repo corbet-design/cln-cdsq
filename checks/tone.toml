@@ -111,6 +111,15 @@ tool = ""
 kept = "Language and regional orthography match language-tag with no mixed locale spellings."
 reason = "language"
 
+# Source: one-shot/craft/lyric.md, most-satisfying-animation/brief/MAKING-OF-REWORK.md, fleet (MIT / CC BY 4.0, Imaginative Prompting); wegoplace (MIT, NeedWright LLC)
+[[check]]
+field = "written-for"
+who = "model"
+how = "Read the text in its intended medium (silent prose, short UI copy/errors, single-pass spoken script, or beat-aligned sung lyric) and verify syntax and symbol use fit written-for."
+ask = "Is the text written cleanly for the medium in written-for?"
+kept = "Sentence completeness, speakability, and symbol use fit prose, ui, spoken, or sung."
+reason = "off_style"
+
 [[check]]
 field = "sentence-structure"
 who = "model"
@@ -148,6 +157,26 @@ measure = "text.paragraph_length"
 tool = ""
 kept = "No body paragraph exceeds the entry's sentence limit."
 reason = "off_style"
+
+# Source: one-shot/tools/lyric.py:30-151, one-shot/craft/lyric.md (MIT, Imaginative Prompting)
+[[check]]
+field = "line-syllables"
+who = "code"
+how = "Count syllables per lyric line via pronunciation dictionary (CMU pronouncing with vowel-group fallback; omit for prose) and verify counts stay within the entry's line-syllables [min, max] range, flagging rhythmic length outliers (starting heuristic from lyric.py:148-151: > 1.4*median or < 0.6*median when |syl - median| >= 3)."
+measure = "text.line_syllables"
+tool = ""
+kept = "Verse and lyric line syllable counts stay within line-syllables without rhythmic outliers."
+reason = "prosody"
+
+# Source: one-shot/tools/lyric.py:60-142,154-196 (MIT, Imaginative Prompting)
+[[check]]
+field = "rhyme"
+who = "code"
+how = "Check line-end and internal phoneme matches via CMU pronunciation dictionary (perfect, close consonant-group, vowel-only slant, or identical onset+coda) within +/-2 lines against none, end, slant, or internal."
+measure = "text.rhyme"
+tool = ""
+kept = "Line-end and internal rhymes match none, end, slant, or internal without unintentional identical rhymes."
+reason = "prosody"
 
 [[check]]
 field = "grammatical-voice"

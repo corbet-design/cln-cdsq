@@ -98,12 +98,30 @@ ask = "Do the tone, stakes, and conventions fit the genres listed in genre?"
 kept = "Story conventions align with the listed genre values."
 reason = "off_style"
 
+# Source: one-shot/craft/story.md, one-shot/craft/scenes.md (MIT, Imaginative Prompting)
+[[check]]
+field = "motifs"
+who = "model"
+how = "Track each recurring object, gesture, phrase, or place listed in motifs across beats and verify its meaning shifts or deepens when it returns."
+ask = "Do the recurring motifs return across the story with shifting meaning?"
+kept = "Listed motifs recur and develop across beats."
+reason = "off_style"
+
 [[check]]
 field = "arc"
 who = "model"
-how = "Map turning points from opening to resolution against three-act, heros-journey, freytag-pyramid, kishotenketsu, problem-transformation, or episodic."
+how = "Map turning points from opening to resolution against three-act, heros-journey, freytag-pyramid, kishotenketsu, problem-transformation, episodic, or accumulation."
 ask = "Does the overall plot shape follow the structure named in arc?"
 kept = "Turning-point progression matches the specified dramatic arc."
+reason = "off_style"
+
+# Source: one-shot/craft/story.md, most-satisfying-animation/grades/README.md (MIT / CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "opening"
+who = "model"
+how = "Inspect the opening beat to classify how it enters the premise (inside-action, detail-reveal, world-first, contrast-pair, or question)."
+ask = "Does the story open using the hook strategy in opening?"
+kept = "Opening strategy matches the entry."
 reason = "off_style"
 
 [[check]]
@@ -194,6 +212,33 @@ who = "model"
 how = "Compare the beat's end state against its start state and verify the state change matches outcome."
 ask = "Does each beat end with the change of state described in outcome?"
 kept = "End-of-beat state change matches outcome."
+reason = "off_style"
+
+# Source: one-shot/craft/story.md, claude-video-skills/skills/shot-design (MIT, Imaginative Prompting)
+[[check]]
+field = "picture"
+who = "model"
+how = "Check each beat for concrete observable action, objects, or scene details carrying specifics rather than telling them in speech."
+ask = "Does each beat show concrete visual detail matching picture?"
+kept = "Beat visuals carry the concrete detail named in picture."
+reason = "off_style"
+
+# Source: one-shot/craft/story.md, most-satisfying-animation/grades/README.md (MIT / CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "feel"
+who = "model"
+how = "Read or watch each beat in sequence to check whether the felt shift and emotional contrast match feel rather than staying flat."
+ask = "Does each beat deliver the emotional feel named in feel?"
+kept = "Beat-to-beat emotional shift matches feel."
+reason = "off_style"
+
+# Source: one-shot/craft/scenes.md, one-shot/craft/research.md (MIT, Imaginative Prompting)
+[[check]]
+field = "viewer-knows"
+who = "model"
+how = "Track what information is revealed, implied, or withheld in each beat relative to characters against viewer-knows."
+ask = "Does each beat reveal or withhold information according to viewer-knows?"
+kept = "Reveal order and dramatic irony match viewer-knows."
 reason = "off_style"
 
 [[check]]

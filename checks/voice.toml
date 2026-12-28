@@ -168,3 +168,15 @@ how = "Classify the clip's baseline emotional colouring across neutral, calm, wa
 ask = "Does the voice carry the habitual emotional colouring named in the entry?"
 kept = "Detected affective baseline matches the entry's mood."
 reason = "prosody"
+
+# --- Whole-work speech and sung-word intelligibility checks ---
+
+# Source: one-shot/tools/words.py:1-92 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Verify spoken or sung word intelligibility by transcribing rendered audio with automatic speech recognition and running Levenshtein word alignment against the script or lyric lines. Starting bound: flag lines with < 70% words heard for listening review."
+measure = "speech.intelligibility"
+tool = ""
+kept = "Spoken and sung words align clearly with the script or lyric lines."
+reason = "pronunciation"

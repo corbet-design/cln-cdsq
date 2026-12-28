@@ -1,131 +1,51 @@
 # How to write a check
 
-Checks live in `checks/<category>.toml` (`cds/docs/LOOP.md`). A check tells `code`, `model`, or `person` how to tell whether a work keeps one field of `<category>/form.toml`.
+Checks live in `checks/<category>.toml` (`../cds/docs/LOOP.md`) and tell `code`, `model`, or `person` whether a work keeps a field of `<category>/form.toml` or a whole-work requirement (`field = "whole"`).
 
-The person is the editor (`cds/docs/LOOP.md`): their word is qualitative and scarce (never turned into a mark, never guessed by a model), while outside success is quantitative and plentiful; the two are never added up into one number. Checks are neither: they say whether a description was kept, not whether it is good, and never act as a gate that blocks output.
+The person is the editor (`../cds/docs/LOOP.md`): their qualitative word and quantitative outside success are never merged into one number. Checks say only whether a requirement was kept, never whether a work is good, and never block output.
 
 ## Rules for `checks/<category>.toml`
 
-1. **Match the form in order**: write one `[[check]]` for every `[[field]]` and `[[part_field]]` in `<category>/form.toml`, in the same order. Never name a field twice.
+1. **Match the form in order**: write one `[[check]]` per `[[field]]` and `[[part_field]]` in `<category>/form.toml`, in the same order, never naming a field twice. Append cross-field or whole-output checks at the end with `field = "whole"`.
 2. **Keep `who` from the form**: copy `check` (`code`, `model`, or `person`) verbatim into `who`.
-3. **Write a reproducible `how`**: state exact steps so two people or two programs reach the same result. For listening or viewing, use blind checks, matched loudness (ITU-R BS.1770), and neutral displays. For `model` comparisons, swap presentation order (`A,B` and `B,A`). Cite the standard or craft source in a `# Source: ...` comment line above `[[check]]` when the method has one.
-4. **Use canonical `measure` names (`who = "code"` only)**: name the quantity to compute with the same dotted name across all categories (for example `colour.srgb`, `layout.margin`, `type.font_family`). Omit `measure` on `model` and `person` checks.
-5. **Name `tool` when a measurement tool is wired**: set `tool` to the command or library that computes that check; otherwise leave `tool = ""`.
-6. **Write one yes/no `ask` (`who = "person"` or `"model"` only)**: phrase `ask` as a single question answered yes or no. Omit `ask` on `code` checks.
-7. **Propose `kept` in plain words**: state when the field counts as kept so a generator can adjust or retry.
-8. **Map `reason`**: use one of the 29 allowed snake-case failure codes enforced by `.ci/checks_check.py` (`format`, `size`, `off_brief`, `off_style`, `text_wrong`, `defect`, `likeness`, `unsafe`, `duplicate`, `dimensions`, `safe_area`, `contrast`, `palette`, `type`, `mark`, `text_unreadable`, `watermark`, `alt_text`, `duration`, `loudness`, `clipping`, `noise`, `silence`, `language`, `voice`, `pronunciation`, `pace`, `prosody`, `captions`), or `""` when no code fits.
+3. **Write a reproducible `how`**: state exact steps, metrics, and starting values with sources (`# Source: ...` above `[[check]]`). Use blind playback, matched loudness (ITU-R BS.1770), neutral displays, and swapped `A,B`/`B,A` order for `model` comparisons. Never approve motion from sparse contact sheets; step consecutive frames around flagged events at 100% and watch at speed (`one-shot/tools/frames.py`, MIT).
+4. **Canonical `measure` names (`who = "code"` only)**: reuse the same dotted name across categories (e.g. `colour.srgb`, `layout.margin`); omit `measure` on `model` and `person` checks.
+5. **Honest `tool` state**: name a tool only where it computes that check today; otherwise leave `tool = ""` ("no tool yet").
+6. **One yes/no `ask` (`person` or `model` only)**: phrase `ask` as a single yes/no question; omit on `code` checks.
+7. **Plain `kept` and `reason`**: state when the check holds, and map `reason` to a reason code of the generator (or `""`).
+
+## Passed, failed, or unproven — and self-tests
+
+- **Three states only**: every check ends as `passed`, `failed`, or `unproven`. Any check with `tool = ""` or not run stays `unproven` (as in `video-to-scene/v2s/gate.py`, MIT) and is never marked `passed`; an empty check set fails.
+- **Checks must be able to fail**: every automated check ships with a planted-fault test (printing what was planted; "nothing to plant on" fails), verifies `compared == expected` frames/items, and refuses unknown IDs (`render-checks/SKILL.md.material:128-138`, `wegoplace/scripts/ds_theme_check.mjs:19-30`, MIT).
+
+## Model calibration (what a model may judge)
+
+Evidence from `most-satisfying-animation/grades/README.md` and `grades/2-channel-owner/grades.json` (CC BY 4.0, Imaginative Prompting): across three animated loops graded out of 50 (`[satisfying, picture, sound, loop, finish]`), the owner gave `21.75` (midpoint of `21.5–22`, Sōzu), `21.0` (midpoint of `20.5–21.5`, Drawn to Scale), and `17.0` (First Impression). Nine blind model runs (Fable 5.2, GPT-6.2 Astra, Gemini 4 Neon) scored `10.25` to `27.00` higher (MAE `18.31/50`; `20.25/50` on others' work) and inverted the owner's ranking (`Drawn to Scale` 42.67, `First Impression` 36.33, `Sōzu` 35.67).
+
+Per-criterion blind MAE: `loop` MAE `5.67` (models scored 9–10/10 on pixel-matched joins regardless of cleverness), `satisfying` MAE `4.44`, `picture` MAE `4.11`, `finish` MAE `2.94`, `sound` MAE `1.81` (signed ME `+1.14`; models could not hear, yet waveform/spectral checks caught cutoffs, ducking, and early hits). Models missed absurd premises, dead stillness, and nauseating camera motion. Therefore use `model` only for narrow yes/no defect and trait checks (`never`, missing items, concrete visual/spectral slips); never use model `/10` totals or taste judgments in place of `person` or `code`.
 
 ## Canonical `measure` names
 
-Run `python3 -I .ci/checks_check.py --pieces ..` to verify all check files against every category `form.toml`. All **151** `code` checks across **108** dotted `measure` names wait for automated measurement tools (`tool = ""` today):
+The checks still waiting for a tool (`tool = ""`) are:
 
-| Measure | Fields | Categories |
+| Category | Waiting | Measures (`tool = ""`) |
 |---|---|---|
-| `colour.srgb` | 16 | brand, cad, look |
-| `layout.margin` | 7 | deck, graphic, page |
-| `type.font_family` | 6 | brand, look |
-| `colour.polarity` | 4 | brand, deck, graphic, look |
-| `image.aspect` | 3 | deck, graphic, image |
-| `text.exact_match` | 3 | brand |
-| `colour.contrast` | 2 | graphic, look |
-| `colour.palette` | 2 | brand, look |
-| `page.margin_place` | 2 | page |
-| `page.margin_rule` | 2 | page |
-| `shape.corner_radius` | 2 | graphic, look |
-| `stroke.width` | 2 | graphic, look |
-| `timeline.duration` | 2 | keynote |
-| `type.font_weight` | 2 | look |
-| `type.line_height` | 2 | look |
-| `type.scale_ratio` | 2 | deck, look |
-| `audio.duration` | 1 | sound |
-| `audio.key` | 1 | sound |
-| `audio.loudness` | 1 | sound |
-| `audio.register` | 1 | sound |
-| `audio.stereo_width` | 1 | sound |
-| `audio.tempo_bpm` | 1 | sound |
-| `colour.fill_opacity` | 1 | graphic |
-| `colour.ground_mode` | 1 | graphic |
-| `deck.max_text_run` | 1 | deck |
-| `description.blinding` | 1 | description |
-| `description.form` | 1 | description |
-| `face.eyelid_blendshapes` | 1 | face |
-| `face.gaze_direction` | 1 | face |
-| `face.head_yaw` | 1 | face |
-| `face.mouth_blendshapes` | 1 | face |
-| `geometry.clearance` | 1 | cad |
-| `geometry.edge_size` | 1 | cad |
-| `geometry.overhang_angle` | 1 | cad |
-| `geometry.wall_thickness` | 1 | cad |
-| `image.light_key` | 1 | image |
-| `image.saturation` | 1 | image |
-| `image.tonal_contrast` | 1 | image |
-| `layout.baseline_grid` | 1 | page |
-| `layout.canvas_width` | 1 | graphic |
-| `layout.column_gap` | 1 | page |
-| `layout.column_rule` | 1 | page |
-| `layout.columns` | 1 | page |
-| `layout.margin_column_gap` | 1 | page |
-| `layout.margin_column_width` | 1 | page |
-| `layout.space_base` | 1 | look |
-| `layout.space_steps` | 1 | look |
-| `layout.target_size` | 1 | ui |
-| `layout.whitespace_ratio` | 1 | deck |
-| `mark.min_size_mm` | 1 | brand |
-| `mark.min_size_px` | 1 | brand |
-| `material.roughness` | 1 | cad |
-| `motion.loop` | 1 | motion |
-| `motion.move_duration` | 1 | motion |
-| `motion.stagger` | 1 | motion |
-| `page.binding_offset` | 1 | page |
-| `page.bleed` | 1 | page |
-| `page.bottom_edge` | 1 | page |
-| `page.fold_marks` | 1 | page |
-| `page.format` | 1 | page |
-| `page.height` | 1 | page |
-| `page.numbering` | 1 | page |
-| `page.opener_sinkage` | 1 | page |
-| `page.orientation` | 1 | page |
-| `page.section_start` | 1 | page |
-| `page.sides` | 1 | page |
-| `page.width` | 1 | page |
-| `speech.pace` | 1 | voice |
-| `speech.pitch_hz` | 1 | voice |
-| `speech.pitch_range_st` | 1 | voice |
-| `stroke.dash_style` | 1 | look |
-| `stroke.line_cap` | 1 | graphic |
-| `stroke.line_join` | 1 | graphic |
-| `structure.part_level` | 1 | outline |
-| `structure.part_share` | 1 | outline |
-| `structure.part_size` | 1 | outline |
-| `structure.total_size` | 1 | outline |
-| `structure.unit` | 1 | outline |
-| `surface.box_shadow` | 1 | look |
-| `text.alignment` | 1 | page |
-| `text.aside_marks` | 1 | tone |
-| `text.contractions` | 1 | tone |
-| `text.emoji` | 1 | tone |
-| `text.emphasis` | 1 | tone |
-| `text.exclamation_marks` | 1 | tone |
-| `text.heading_case` | 1 | tone |
-| `text.hyphenation` | 1 | page |
-| `text.indent_size` | 1 | page |
-| `text.language_tag` | 1 | tone |
-| `text.max_lines` | 1 | deck |
-| `text.overflow` | 1 | deck |
-| `text.paragraph_gap` | 1 | page |
-| `text.paragraph_length` | 1 | tone |
-| `text.paragraph_signal` | 1 | page |
-| `text.prefer_words` | 1 | tone |
-| `text.sentence_length` | 1 | tone |
-| `text.sentence_length_sd` | 1 | tone |
-| `text.words_per_line` | 1 | deck |
-| `timeline.post_wait` | 1 | keynote |
-| `timeline.pre_wait` | 1 | keynote |
-| `type.font_size` | 1 | look |
-| `type.letter_spacing` | 1 | look |
-| `type.line_measure` | 1 | page |
-| `type.min_size_ratio` | 1 | deck |
-| `video.audio_sync` | 1 | motion |
-| `video.cadence` | 1 | motion |
-| `video.cut_rhythm` | 1 | motion |
-| `video.shot_duration` | 1 | motion |
+| `brand` | 13 | `colour.palette`, `colour.polarity`, `colour.srgb` (3), `mark.min_size_mm`, `mark.min_size_px`, `text.exact_match` (3), `type.font_family` (3) |
+| `cad` | 11 | `colour.srgb`, `geometry.clearance`, `geometry.edge_size`, `geometry.grounding`, `geometry.interpenetration`, `geometry.marking_depth`, `geometry.moving_clearance`, `geometry.overhang_angle`, `geometry.wall_thickness`, `material.roughness`, `mesh.uv_density` |
+| `deck` | 11 | `colour.polarity`, `deck.max_text_run`, `image.aspect`, `layout.margin` (2), `layout.whitespace_ratio`, `text.max_lines`, `text.overflow`, `text.words_per_line`, `type.min_size_ratio`, `type.scale_ratio` |
+| `description` | 2 | `description.blinding`, `description.form` |
+| `face` | 4 | `face.eyelid_blendshapes`, `face.gaze_direction`, `face.head_yaw`, `face.mouth_blendshapes` |
+| `graphic` | 11 | `colour.contrast`, `colour.fill_opacity`, `colour.ground_mode`, `colour.polarity`, `image.aspect`, `layout.canvas_width`, `layout.margin`, `shape.corner_radius`, `stroke.line_cap`, `stroke.line_join`, `stroke.width` |
+| `image` | 6 | `colour.lit_albedo`, `image.clipping`, `image.light_key`, `image.saturation`, `image.texture_scale`, `image.tonal_contrast` |
+| `keynote` | 4 | `timeline.duration` (2), `timeline.post_wait`, `timeline.pre_wait` |
+| `look` | 34 | `colour.colourblind`, `colour.contrast`, `colour.contrast_composited`, `colour.palette`, `colour.polarity`, `colour.srgb` (12), `layout.space_base`, `layout.space_steps`, `shape.corner_radius`, `stroke.dash_style`, `stroke.width`, `surface.box_shadow`, `type.font_family` (3), `type.font_size`, `type.font_steps`, `type.font_weight` (2), `type.letter_spacing`, `type.line_height` (2), `type.scale_ratio` |
+| `motion` | 14 | `camera.reversal`, `camera.speed`, `geometry.interpenetration`, `motion.grounding`, `motion.loop`, `motion.move_duration`, `motion.stagger`, `video.audio_sync`, `video.cadence`, `video.cut_rhythm`, `video.encoded_stream`, `video.flicker`, `video.frame_jump`, `video.shot_duration` |
+| `outline` | 5 | `structure.part_level`, `structure.part_share`, `structure.part_size`, `structure.total_size`, `structure.unit` |
+| `page` | 32 | `layout.baseline_grid`, `layout.column_gap`, `layout.column_rule`, `layout.columns`, `layout.margin` (4), `layout.margin_column_gap`, `layout.margin_column_width`, `page.binding_offset`, `page.bleed`, `page.bottom_edge`, `page.fold_marks`, `page.format`, `page.height`, `page.margin_place` (2), `page.margin_rule` (2), `page.numbering`, `page.opener_sinkage`, `page.orientation`, `page.section_start`, `page.sides`, `page.width`, `text.alignment`, `text.hyphenation`, `text.indent_size`, `text.paragraph_gap`, `text.paragraph_signal`, `type.line_measure` |
+| `sound` | 6 | `audio.key`, `audio.level_safety`, `audio.register`, `audio.seam`, `audio.stereo_width`, `audio.tempo_bpm` |
+| `tone` | 13 | `text.aside_marks`, `text.contractions`, `text.emoji`, `text.emphasis`, `text.exclamation_marks`, `text.heading_case`, `text.language_tag`, `text.line_syllables`, `text.paragraph_length`, `text.prefer_words`, `text.rhyme`, `text.sentence_length`, `text.sentence_length_sd` |
+| `ui` | 5 | `layout.target_size`, `ui.a11y`, `ui.phone_budget`, `ui.phone_layout`, `ui.state_pair` |
+| `voice` | 4 | `speech.intelligibility`, `speech.pace`, `speech.pitch_hz`, `speech.pitch_range_st` |
+
+Run `python3 -I .ci/checks_check.py --pieces ..` to verify all check files against every category `form.toml`.

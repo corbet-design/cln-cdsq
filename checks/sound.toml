@@ -113,6 +113,14 @@ kept = "Pitch trajectory over time matches steady, rising, falling, or arch."
 reason = ""
 
 [[check]]
+field = "variation"
+who = "model"
+how = "Trigger repeated plays or live motion interactions and listen for fixed single sound, alternating/shuffled takes (varied), climbing pitch steps (stepped), or continuous coupling to picture motion (coupled)."
+ask = "Do repeated triggers and motion coupling behave according to variation?"
+kept = "Repetition and live coupling match single, varied, stepped, or coupled."
+reason = ""
+
+[[check]]
 field = "density"
 who = "model"
 how = "Evaluate arrangement busyness and open critical bands across the busiest section (sparse, moderate, or dense)."
@@ -173,6 +181,14 @@ kept = "Vocal presence matches none, wordless, lead, or choir."
 reason = ""
 
 [[check]]
+field = "arc"
+who = "model"
+how = "Listen across sections (omit for flat ambient beds or single-state loops) for steady energy, progressive build, verse-chorus contrast with bridge pivot, through-composed flow, or adaptive stem shifts."
+ask = "Do section energy and instrumentation evolve according to arc?"
+kept = "Musical arrangement arc matches the entry."
+reason = ""
+
+[[check]]
 field = "space"
 who = "model"
 how = "Evaluate early reflections and RT60 decay tails to classify dry, intimate, hall, vast, or outdoor acoustic space."
@@ -215,3 +231,25 @@ how = "Listen to loudness contrast between quiet passages and peaks across multi
 ask = "Does the dynamic contrast between quiet passages and peaks match dynamics?"
 kept = "Perceived dynamic range fits flat, controlled, or wide."
 reason = ""
+
+# --- Whole-work sound level and post-encode seam checks ---
+
+# Source: one-shot/tools/master.py:70-100, de-kat-windmill/tools/audio/check_renders.py:24-44,70-74, opus-5-6-tests/will-smith-spaghetti/gpt-6.3-astra/source/mixcheck.py:8-16, most-satisfying-animation/teams/antigravity-first-impression/code/audio/verify_audio_full.py:203-220 (MIT); grades/3-blind/by-claude-code/GRADES.md:41 (CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch inter-sample clipping, excessive dynamic crest spikes, unintended high-frequency dulling, and thin small-speaker translation on finished audio (leaving target LUFS to field = \"loudness\"). Run EBU R 128 metering (LRA), 4x-oversampled peak over 20 ms vs preceding 1 s RMS bed for crest rise, octave-band FFT energy from 20 Hz to 24 kHz, and 220 Hz–12 kHz bandpass retention for phone speakers. Starting bounds: true peak <= -1.0 dBTP with LRA 11 for mastered songs/video (master.py:70-100), or <= -3.0 dBTP and crest <= 12 dB for continuous interactive ambient renders (check_renders.py:24-44,70-74), no unintended steep spectral cutoff above 6–8 kHz (mixcheck.py:8-16; GRADES.md:41), and measured phone-band punch retention (verify_audio_full.py:203-220)."
+measure = "audio.level_safety"
+tool = ""
+kept = "True peak, crest factor, loudness range, high-frequency bandwidth, and phone-band energy hold without clipping or dulling."
+reason = "clipping"
+
+# Source: most-satisfying-animation/sandcastles/code/tools/check_seam.py:60-95, teams/antigravity-first-impression/code/audio/verify_audio_full.py:98-117,248-270, claude-video-skills/skills/rendering/SKILL.md.material:70-88 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch decoded audio loop clicks, AAC trailing zero-padding dropouts, and A/V sync drift after container encoding. Decode muxed audio to 48 kHz stereo PCM and compare two looped joins—raw stream concatenation (exposing AAC padding dropouts) and exact duration edit-list trimming (exposing MDCT clicks)—checking trailing decoder samples, 5 ms RMS dips across the join, wrap sample jumps, duration drift, and cross-correlation against the PCM master. Starting bounds: 0 trailing decoder samples past declared duration and alignment within +/-1 sample at corr >= 0.65 (check_seam.py:60-95), min 5 ms dip >= -12.0 dB, seam sample step <= 0.025, duration drift <= 0.005 s, and transient alignment <= 15.0 ms (verify_audio_full.py:98-117,248-270)."
+measure = "audio.seam"
+tool = ""
+kept = "Encoded audio aligns to the picture and wraps seamlessly without AAC gaps, clicks, or drift."
+reason = "silence"

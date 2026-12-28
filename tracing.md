@@ -26,11 +26,11 @@ One bad work shows something failed, never *where*. Entries and models are hidde
 
    One shared part is one test, however often used: forty works using the same flawed `ada` are not forty proofs against forty prompts.
 4. **Apply five guardrails**:
-   - **No uninspected passes**: a pass nobody actually looked at is no pass; treat it as `unknown`.
+   - **No uninspected or unproven passes**: a pass nobody looked at or an `unproven` check (`tool = ""`) is never a pass; treat it as `unknown` ([guide.md](guide.md)).
    - **No cherry-picked pairs**: compare *all* works of a matched pair, never two works picked because one failed.
    - **Keep describing and making separate**: never say a model makes poorly because an entry it wrote failed, or the reverse (`made.toml` vs `link = "model"`).
-   - **Guard against difficulty and judge bias**: compare models on matched `order` difficulty (Rasch: solver skill vs task difficulty); swap `A,B`/`B,A` and use >= 2 judges or a human anchor for `model` checks (blinded, matched loudness/display); separate nested cells before blaming a factor.
-   - **No instant victory after a fix**: never say a repair worked because the next result was better (the next draw after an extreme failure tends back toward average). After a repair, confirm that the same signal improves across several new works; otherwise reopen the finding.
+   - **Guard against difficulty and judge bias**: compare models on matched `order` difficulty (Rasch: solver skill vs task difficulty); swap `A,B`/`B,A` and use >= 2 judges or a human anchor for `model` checks (blinded, matched loudness/display); never treat model overall or taste scores as proof (`+18.31/50` blind MAE and rank inversion in [guide.md](guide.md)).
+   - **No instant victory after a fix**: never say a repair worked because the next result was better (the next draw after an extreme failure tends back toward average). Confirm improvement across several new works; otherwise reopen the finding.
 5. **Ask for one missing comparison**: when existing works confound two links, request the **smallest crossed cell** of **5 works** varying only the suspect link:
    - Varying **`model`**: hold `order`, `generator` commit, and `prompt` fixed.
    - Varying **`entry`**: hold `order`, `generator` commit, and `model` fixed (letting the generator render the new prompt).

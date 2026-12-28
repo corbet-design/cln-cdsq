@@ -120,6 +120,15 @@ ask = "Are data marks and elements identified using label-placement?"
 kept = "Labeling follows direct, legend, mixed, or none."
 reason = "off_style"
 
+# Source: one-shot/craft/type.md, video-to-scene/viewer/style.css, de-kat-windmill/app/src/ui/style.css (MIT, Imaginative Prompting)
+[[check]]
+field = "label-backing"
+who = "model"
+how = "Inspect labels and on-screen callouts over marks or imagery for bare text (none), rounded capsule (pill), rectangular card (box), translucent wash (scrim), or knock-out edge (halo)."
+ask = "Do label and callout backings match label-backing?"
+kept = "Label backing matches none, pill, box, scrim, or halo."
+reason = "off_style"
+
 [[check]]
 field = "title-align"
 who = "model"

@@ -216,6 +216,16 @@ tool = ""
 kept = "Modular heading steps follow type-ratio within +/-0.05."
 reason = "type"
 
+# Source: fleet/web/ds/base.css (MIT, Imaginative Prompting); wegoplace/scripts/ds_theme_check.mjs:119-133 (MIT, NeedWright LLC)
+[[check]]
+field = "type-steps"
+who = "code"
+how = "Extract computed font sizes in px across headings, body, labels, and captions (when type-steps is set) and verify every rendered size belongs to the declared pixel stop list."
+measure = "type.font_steps"
+tool = ""
+kept = "Every UI and prose text size matches a declared stop in type-steps."
+reason = "type"
+
 [[check]]
 field = "weight-display"
 who = "code"
@@ -330,3 +340,25 @@ measure = "layout.space_steps"
 tool = ""
 kept = "Spacing steps match the entry's space-steps multipliers."
 reason = "safe_area"
+
+# --- Whole-work composited contrast and colour-blindness checks ---
+
+# Source: fleet/web/ds/tokens.css:187,229 (MIT, Imaginative Prompting); wegoplace/public/ds/tokens.css:135,147-155, wegoplace/scripts/ds_theme_check.mjs:184-196 (MIT, NeedWright LLC); 8-bit compositing margin and non-dimming text ideas from lexicommons
+[[check]]
+field = "whole"
+who = "code"
+how = "Measure WCAG 2 contrast after 8-bit sRGB alpha compositing over tinted washes, selected/hover rows, and translucent sheets, and verify disabled controls (:disabled, [aria-disabled], [disabled]; ds_theme_check.mjs:184-196) and readable non-animating text do not dim legibility via CSS opacity < 1. Composite semi-transparent fills onto underlying surfaces before the contrast is computed. Starting bound: >= 4.6:1 on composited washes and selected rows to absorb 8-bit rounding, with opacity = 1 on checked controls and readable text."
+measure = "colour.contrast_composited"
+tool = ""
+kept = "Every readable text/surface pair holds contrast after alpha compositing without opacity dimming."
+reason = "contrast"
+
+# Source: Machado et al. (2009) via one-shot/tools/checks.py:171-201 (MIT, Imaginative Prompting); CVD pair separation idea from lexicommons
+[[check]]
+field = "whole"
+who = "code"
+how = "Verify semantic and categorical palette colours stay distinguishable under protanopia, deuteranopia, tritanopia, and greyscale. Linearize sRGB, apply Machado et al. (2009) severity-1.0 matrices, and check perceptual separation across opposing status and series pairs plus luminance contrast in greyscale."
+measure = "colour.colourblind"
+tool = ""
+kept = "Semantic and series colours remain distinct across protanopia, deuteranopia, tritanopia, and greyscale."
+reason = "palette"

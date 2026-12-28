@@ -143,6 +143,22 @@ tool = ""
 kept = "Repeat behaviour and loop seam match the entry."
 reason = ""
 
+[[check]]
+field = "secondary-motion"
+who = "model"
+how = "Inspect connected limbs, hair, cloth, and loose props during acceleration, turns, and impacts for rigid unit motion (none), sequential hierarchy lag (chained), or physical response (material)."
+ask = "Do connected and loose parts react to main-body motion according to secondary-motion?"
+kept = "Overlapping action and follow-through match none, chained, or material."
+reason = ""
+
+[[check]]
+field = "interruptibility"
+who = "model"
+how = "Send new user or world input mid-motion (omit for linear film) to verify immediate non-blocking resolution, smooth pose retargeting, buffered queuing, or committed completion."
+ask = "Does running motion respond to new mid-move input according to interruptibility?"
+kept = "Mid-motion input handling matches non-blocking, retargeting, buffered, or committed."
+reason = ""
+
 # Source: Shot transition detection (https://en.wikipedia.org/wiki/Shot_transition_detection)
 [[check]]
 field = "shot-duration"
@@ -165,7 +181,7 @@ reason = ""
 [[check]]
 field = "transition"
 who = "model"
-how = "Inspect every scene or slide boundary to verify the transition type (cut, dissolve, fade, slide, wipe, match, zoom-through, or morph)."
+how = "Inspect every scene or slide boundary to verify the transition type (cut, dissolve, fade, slide, wipe, match, whip, through-object, into-shape, zoom-through, or morph)."
 ask = "Do transitions between shots or views use the mechanism in transition?"
 kept = "Scene transitions match the entry without unapproved effects."
 reason = ""
@@ -203,3 +219,84 @@ how = "Inspect static background lines and high-frequency jitter across shots fo
 ask = "Does camera steadiness match rigid, stabilised, handheld, or shaky?"
 kept = "Viewpoint stability matches the entry."
 reason = ""
+
+# --- Whole-work motion, camera, render, and encode checks ---
+
+# Source: one-shot/tools/checks.py:91-147, claude-video-skills/skills/render-checks/SKILL.md.material:37-63, most-satisfying-animation/teams/claude-code-sozu/code/tools/flicker.py:7-16, video-to-scene/v2s/motion/capture_check.py:29-33 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch 1–3 frame flicker (z-fighting, shader crawl, strobing lights, zero-depth grow-out) and AC mains bulb flicker. Warp +/-1..3 neighbours onto each frame by optical flow (skipping occluded pixels unless one direction agrees); score 16x9-grid gray residuals against the neighbour midpoint where warped neighbours agree within 6/255, or CIELAB run scores with 1-px tolerance damped by 1 / (1 + (speed / 8 px)^2) at 720p, plus second-diff luma |f[n] - 2*f[n+1] + f[n+2]| on 0..1 luma. On captured input video, inspect 100/120 Hz global brightness modulation and rolling-shutter bands. Starting bounds: > 60% of a 16x9 cell diverging > 10/255 (checks.py:128-134), CIELAB seed >= 12 dE / grow >= 6 dE (render-checks:55-58), second-diff > 5/1000 on 0..1 luma (~1.3/255; flicker.py:13-14), or AC flicker >= 2.5% with SNR >= 5.0 / banding >= 3% with SNR >= 6.0 (capture_check.py:29-33)."
+measure = "video.flicker"
+tool = ""
+kept = "No unintended 1–3 frame flicker or AC mains flicker appears across rendered or captured frames."
+reason = "defect"
+
+# Source: one-shot/tools/checks.py:148-159, claude-video-skills/skills/render-checks/SKILL.md.material:100-106 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch unintended single-frame pops, dropped or repeated frames, and stray 1-frame world cuts inside fast motion. Compute frame-to-frame mean absolute luminance change m[i] against the median change of +/-8 surrounding frames, and 160x90 16-bin-per-channel RGB histogram distance (half the L1 sum between consecutive histograms, 0 identical to 1 disjoint). Starting threshold: flag pop spikes where m[i] > 4 * base + 2 and m[i] > 6 of 255 (checks.py:148-159), and inspect consecutive frames at 100% around any unscripted histogram jump (render-checks:100-106)."
+measure = "video.frame_jump"
+tool = ""
+kept = "Zero unscripted single-frame pops, dropped frames, or stray cuts appear."
+reason = "defect"
+
+# Source: one-shot/tools/blender/framing.py:7-10,92-97, one-shot/tools/checks.py:121-124,160-167, claude-video-skills/skills/shot-design/SKILL.md.material:147-153 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch jolting camera speeds, clipped lens clearance, camera inside solid geometry, hidden subjects, and strobing screen speed outside deliberate motion-blurred whips. From 3D camera transforms per frame, compute turn rate (deg/s), turn acceleration (deg/s^2), linear acceleration (m/s^2), travel-direction turn (deg/s), lens clearance (m), lens-to-subject raycast seen fraction, and 6 cardinal backface rays from the camera within 200 m; from rendered frames, scale Farneback optical flow to 1080p. Starting bounds: turn <= 90 deg/s, turnChange <= 250 deg/s^2, accel <= 12 m/s^2 (4 for slow moves), travelDir <= 300 deg/s, clearance >= 0.3 m, seen >= 50%, 0 frames with >= 4 cardinal backface hits (framing.py:7-10,92-97; shot-design:147-153), and 1080p optical-flow median <= 30 px/frame, p99 <= 120 px/frame (checks.py:160-167)."
+measure = "camera.speed"
+tool = ""
+kept = "Camera kinematics, clearance, subject visibility, and 1080p screen speed stay within smooth bounds."
+reason = "defect"
+
+# Source: most-satisfying-animation/sandcastles/code/tools/camnum.py:1-185, claude-video-skills/skills/render-checks/SKILL.md.material:108-114 (MIT); sandcastles/team/LOG.md:349-350 & revisions/REVISION-2.md:44-59 (CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch nauseating camera direction reversals and unintentional camera jitter/wander. Track bidirectionally consistent optical-flow points (back-projection error < 0.85 px) across 16 outer 12.5% edge sectors normalized to 960 px width, testing adjacent 0.25 s windows (>= 0.65 px/frame each side) for >= 110 deg direction turns (camnum.py:1-185); phase-correlate 640x360 frames in 1 s windows for low-step wander where no single step exceeds 12 px, total path >= 14 px, and net travel < 35% of path (render-checks:108-114). Starting limits: 0 unintended >= 110 deg reversals and 0 wander windows (calm reference baseline at 960 px: mean 4.26 / p95 11.76 / max 37.62 px with 3 reversals vs rejected nauseous 12.87 / 29.78 / 60.44 px; LOG.md:349-350)."
+measure = "camera.reversal"
+tool = ""
+kept = "Camera path stays free of unintended reversals and jitter wander."
+reason = "off_style"
+
+# Source: most-satisfying-animation/sandcastles/code/tools/check_seam.py:109-121,128-237, encode.py:72-97, teams/codex-drawn-to-scale/code/hero/check_every_frame.py:55-82, opus-5-6-tests/airport-hug/gpt-6.3-astra/source/verify.py:12-39 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch post-encode stream errors, colour-tag shifts, keyframe brightness pulses, flash wraps, and dropped or swapped frames after container encoding. Decode the final container to verify H.264/yuv420p, TV range, BT.709 primaries/transfer/matrix, exact frame count, and monotonic PTS grid (sort(pts) * num * fps == arange(N) * den; encode.py:72-97, verify.py:12-19); compare native-RGB keyframe steps against the +/-5 neighbour mean and flash return ratios (check_seam.py:109-121,128-237); check decoded frames against source plates so each decoded frame matches its own plate better than its neighbours (check_every_frame.py:55-82) and stays close in BT.709 luma (verify.py:29-39). Starting limits: keyframe step within +/-15% of +/-5 neighbour mean, no flash return (> 0.72 * jump and < 0.48 * jump), every decoded frame within 1.0 RGB unit of its better neighbour (own_advantage >= -1.0), max BT.709 luma RMS < 6.0."
+measure = "video.encoded_stream"
+tool = ""
+kept = "Encoded stream matches colour tags, frame grid, source plates, and seam-free keyframe bounds."
+reason = "format"
+
+# Source: most-satisfying-animation/sandcastles/code/tools/phone_sheet.py, teams/codex-drawn-to-scale/code/hero/phone_review.py:25-28 (MIT); sandcastles/revisions/REVISION-2.md:19-23 (CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "person"
+how = "Catch motion, texture, or framing flaws hidden by high-res stills or metric counts. Render a 480 px wide playing clip and consecutive-frame strip for key seconds (with a starting vertical-player chrome overlay such as YouTube Shorts' 20% bottom and 14% right bands from phone_review.py:25-28, adjusted per target outlet) and watch at normal speed."
+ask = "Do moving details, textures, and focal subjects read clearly at 480 px phone size outside player chrome?"
+kept = "Phone-size playback reads cleanly with no subject or text obscured by player controls."
+reason = "safe_area"
+
+# Source: one-shot/tools/blender/clipping.py:1-91, claude-video-skills/skills/render-checks/SKILL.md.material:116-126 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch moving meshes passing through each other across frames. Run world-space AABB filtering and exact BVHTree polygon/triangle overlap per frame across top-level parent groups, separating always resting contacts from partway mid-shot intersections and measuring penetration depth on thin parts (clipping.py:1-91; render-checks:116-126). Starting bound: 0 unintended partway triangle intersections."
+measure = "geometry.interpenetration"
+tool = ""
+kept = "Moving objects do not clip through each other across frames."
+reason = "defect"
+
+# Source: opus-5-6-tests/car-to-robot/opus-5.6/source/tests/check_motion.py:5-11, most-satisfying-animation/sandcastles/code/tools/check_field.py:375-380,418 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch foot-slide during ground contact, unintended floor penetration, and disappearing or spawned particles. Measure peak-to-peak world drift of planted contacts over contact intervals, minimum object/rig elevation relative to floor height (check_motion.py:5-11), and total particle/volume balance per frame against emitted stock (check_field.py:375-380,418). Starting bounds: 0 unintended below-floor sinks (z < -0.05 units flagged) and conserved mass balance within 1e-5."
+measure = "motion.grounding"
+tool = ""
+kept = "Planted contacts hold without sliding or sinking, and loose particles conserve mass."
+reason = "defect"

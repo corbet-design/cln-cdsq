@@ -161,6 +161,16 @@ tool = ""
 kept = "Nominal mating gaps match clearance within +/-0.05 mm."
 reason = ""
 
+# Source: de-kat-windmill/blender/check_mesh.py:10-12 (MIT, Imaginative Prompting)
+[[check]]
+field = "moving-clearance"
+who = "code"
+how = "Measure minimum air gap in mm between hinged, sliding, rotating, or meshing parts across full travel stroke (omit for rigid assemblies)."
+measure = "geometry.moving_clearance"
+tool = ""
+kept = "Minimum moving-part gap stays at or above moving-clearance with zero collisions across full stroke."
+reason = "defect"
+
 [[check]]
 field = "process"
 who = "person"
@@ -185,3 +195,45 @@ how = "Inspect labels, logos, and markings on physical/rendered faces for none, 
 ask = "Are surface marks formed using marking-method?"
 kept = "Physical marking method matches the entry."
 reason = ""
+
+# Source: de-kat-windmill/blender/check_mesh.py:41-44, claude-video-skills/skills/render-checks/SKILL.md.material:31 (MIT, Imaginative Prompting)
+[[check]]
+field = "marking-depth"
+who = "code"
+how = "Measure cut depth, raised relief height, or label plate offset in mm perpendicular to the host surface (omit when marking-method is none); check_mesh.py:41-44 and render-checks:31 give coplanar z-fighting bounds for surface-mounted labels."
+measure = "geometry.marking_depth"
+tool = ""
+kept = "Mark depth or relief offset matches marking-depth without coplanar z-fighting."
+reason = "defect"
+
+# --- Whole-work interpenetration, grounding, and texture density checks ---
+
+# Source: de-kat-windmill/blender/check_mesh.py:8-15,41-44,572-721, video-to-scene/v2s/parts/plies.py:1145-1155 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch static, internal multi-material, articulated-motion, and exploded-view mesh intersections plus coplanar z-fighting on exported meshes. Run world-space AABB filtering and exact BVHTree triangle overlap across rest, motion steps, and exploded tracks, plus coplanar overlapping surface area (check_mesh.py:8-15,41-44,572-721; plies.py:1145-1155). Starting bounds: 0 unintended triangle crossings (exploded track tol = 1e-6; architectural-scale evidence on de-kat-windmill's 4 m wooden gears/cams requires maximum meshing approach < 3 cm on gears and < 1 cm on cam followers), coplanar overlap <= 1 mm (same-sided) / <= 5 mm (double-sided) over <= 0.01 m^2."
+measure = "geometry.interpenetration"
+tool = ""
+kept = "Assembled and moving meshes have zero unintended triangle crossings or coplanar z-fighting."
+reason = "defect"
+
+# Source: de-kat-windmill/blender/connectivity.py:4-18,623-650, de-kat-windmill/blender/joinery.py:1-14 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch floating parts, unseated joints, and connectivity regressions against a prior baseline. Weld UV/normal seams on a 0.2 mm grid into solid islands, measure surface-to-surface gaps via BVHTree + edge sampling, run BFS from ground anchors, and check opening and beam/board/rail joinery; pin legacy unfixed gaps to the asset SHA-256 so regressions fail immediately (connectivity.py:4-18,623-650; joinery.py:1-14). Starting architectural-scale evidence (de-kat-windmill timber building): grounding gap <= 10.0 mm, carpentry joinery gap <= 5.0 mm, legacy SHA-pinned regression <= +2.0 mm (scale tighter for small desktop parts)."
+measure = "geometry.grounding"
+tool = ""
+kept = "Every non-exempt solid island traces to ground and joinery seats within scale tolerance."
+reason = "defect"
+
+# Source: de-kat-windmill/app/tools/uv-density.ts:1-78, app/src/render/uv-density.ts:89-107, blender/bake/verify_bake.py:210-325 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch stretched, degenerate, or unmapped textures and unbaked zero-texel surface holes on shipped glTF/GLB assets. On the decoded/quantized mesh (after meshopt quantization), compute per-triangle world-space UV gradients (du/dm, dv/dm) and area-weighted medians on primary and secondary UV sets against declared tile size in metres (1 / tile_size_m; uv-density.ts:89-107), and ray-check decoded KTX2 lightmaps for exposed zero-texel faces (verify_bake.py:210-325). Starting bounds: median UV density within +/-10% (tol = 0.1) of 1 / tile_size_m, <= 50% degenerate UV area, 0 exposed zero-texel lightmap faces."
+measure = "mesh.uv_density"
+tool = ""
+kept = "Shipped UV density matches declared world tile scale without degenerate maps or zero-texel holes."
+reason = "defect"

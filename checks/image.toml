@@ -59,6 +59,14 @@ kept = "Visual abstraction level fits the entry."
 reason = "off_style"
 
 [[check]]
+field = "shape-language"
+who = "model"
+how = "Inspect subject and set silhouettes for round, angular, blocky, or organic dominant geometry (omit for straight optical photography unless curated)."
+ask = "Do primary silhouettes and forms follow shape-language?"
+kept = "Dominant form geometry matches round, angular, blocky, or organic."
+reason = "off_style"
+
+[[check]]
 field = "texture"
 who = "model"
 how = "Inspect surfaces at 100% zoom across midtones and highlights for surface finish (clean, film-grain, paper-tooth, canvas-weave, brushstrokes, halftone, matte, glossy, or patina)."
@@ -241,3 +249,44 @@ how = "Inspect the entire image including corners and background signs for any w
 ask = "Does text inside the picture obey text-in-image (none, diegetic only, or integrated)?"
 kept = "Text presence matches none, diegetic, or integrated (with no stray gibberish or watermarks)."
 reason = "text_wrong"
+
+# --- Whole-work light clipping, colour-blindness, lit colour, and texture-scale checks ---
+
+# Source: one-shot/tools/checks.py:68-88, one-shot/craft/light-colour.md:27-29, claude-video-skills/skills/look-and-light/SKILL.md.material:24-28, most-satisfying-animation/teams/claude-code-sozu/code/tools/imgstat.py:13-17, de-kat-windmill/docs/decisions.md:205-209 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Catch highlight blowout, crushed shadows, and fake emissive glow. Compute gamma-encoded BT.709 luma (0.2126 R + 0.7152 G + 0.0722 B) on sRGB pixels to measure near-white and near-black shares, and inspect non-light materials for unmotivated emissive values. Starting thresholds: flag near-white (Y > 215/255) over 25% (checks.py:72-88), watch Y > 0.97 clipped and Y < 0.03 crushed-black tails (imgstat.py:13-17; noting Khronos Neutral tone mapping crushes scene greys < 0.08 via 6.25 * x^2, decisions.md:205-209), and keep emissive = 0 on non-light surfaces (authored emissive < 0.4 signals fake glow; light-colour.md:27-29, look-and-light:24-28)."
+measure = "image.clipping"
+tool = ""
+kept = "Highlights avoid unintended pale blowout, shadows avoid unintended black crush, and only real light sources glow."
+reason = "defect"
+
+# Source: Machado et al. (2009) via one-shot/tools/checks.py:171-201 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "person"
+how = "Linearize sRGB (<= 0.04045 ? c/12.92 : ((c+0.055)/1.055)^2.4), render a 3x2 sheet with Machado et al. (2009) severity-1.0 protanopia, deuteranopia, tritanopia matrices plus BT.709 greyscale, and inspect at full tile width."
+ask = "Do focal subjects, foreground/background separation, and colour-coded signals stay distinct across all three colour-blind views and greyscale?"
+kept = "Subject separation and meaning hold across protanopia, deuteranopia, tritanopia, and greyscale."
+reason = "palette"
+
+# Source: video-to-scene/v2s/stages/s08_app/color_gate.py:16-20,65-245 (MIT, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Verify rendered 3D dielectric albedo fidelity on lit, unshadowed faces. Render part-ID and lit-normal passes, erode 2 px, filter to pixels with N.L >= 0.25 and unshadowed luminance >= 0.72 * N.L (>= 500 pixels), and compute median CIEDE2000 and LCh delta-H against target sRGB. Starting limits: dielectric CIEDE2000 <= 10.0 and delta-H <= 5.0 deg where chroma C* >= 12.0."
+measure = "colour.lit_albedo"
+tool = ""
+kept = "Lit, unshadowed dielectric surfaces match their target colours within perceptual bounds."
+reason = "palette"
+
+# Source: most-satisfying-animation/sandcastles/revisions/WORLDS-BUILD.md:45-48 (CC BY 4.0, Imaginative Prompting)
+[[check]]
+field = "whole"
+who = "code"
+how = "Check minimum screen-space pattern and texture feature size at viewing distance so repeating stripes or tiles do not alias or shimmer. Project surface texture/pattern frequencies to pixels at delivery resolution. Starting floor: no unfiltered repeating detail finer than ~3 px at camera distance (WORLDS-BUILD.md:47)."
+measure = "image.texture_scale"
+tool = ""
+kept = "Repeating surface patterns stay mip-filtered or coarse enough to avoid moire and shimmer."
+reason = "defect"
