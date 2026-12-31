@@ -106,7 +106,7 @@ reason = "palette"
 [[check]]
 field = "mark-contrast-min"
 who = "code"
-how = "Extract foreground mark/stroke sRGB colours and adjacent ground colour from SVG/DOM or pixels and compute WCAG 2 relative-luminance contrast ratio."
+how = "Extract foreground mark/stroke sRGB colours and adjacent ground colour from SVG/DOM or pixels and compute WCAG 2 relative-luminance contrast ratio (via cgsq::contrast logic)."
 measure = "colour.contrast"
 tool = ""
 kept = "Every meaningful mark and stroke meets at least mark-contrast-min against its adjacent ground."

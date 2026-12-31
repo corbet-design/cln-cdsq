@@ -160,13 +160,13 @@ tool = ""
 kept = "Luminance contrast span falls inside the entry's low, normal, or high band."
 reason = "contrast"
 
-# Source: raster image width/height after EXIF orientation
+# Source: cgsq measure width/height after EXIF orientation
 [[check]]
 field = "aspect"
 who = "code"
-how = "Measure shown width and height (after EXIF orientation) and compare width / height against the entry's W:H ratio within +/-1%."
+how = "Run cgsq measure to obtain shown width and height (after EXIF orientation) and compare width / height against the entry's W:H ratio within +/-1%."
 measure = "image.aspect"
-tool = ""
+tool = "cgsq measure"
 kept = "Measured width-to-height ratio matches aspect within 1%."
 reason = "dimensions"
 
@@ -252,7 +252,7 @@ reason = "text_wrong"
 
 # --- Whole-work light clipping, colour-blindness, lit colour, and texture-scale checks ---
 
-# Source: one-shot/tools/checks.py:68-88, one-shot/craft/light-colour.md:27-29, claude-video-skills/skills/look-and-light/SKILL.md.material:24-28, most-satisfying-animation/teams/claude-code-sozu/code/tools/imgstat.py:13-17, de-kat-windmill/docs/decisions.md:205-209 (MIT, Imaginative Prompting)
+# Source: one-shot/tools/checks.py:68-88, one-shot/craft/light-colour.md:27-29, claude-video-skills/skills/look-and-light/SKILL.md:24-28, most-satisfying-animation/teams/claude-code-sozu/code/tools/imgstat.py:13-17, de-kat-windmill/docs/decisions.md:205-209 (MIT, Imaginative Prompting)
 [[check]]
 field = "whole"
 who = "code"

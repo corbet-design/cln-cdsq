@@ -196,7 +196,7 @@ ask = "Are surface marks formed using marking-method?"
 kept = "Physical marking method matches the entry."
 reason = ""
 
-# Source: de-kat-windmill/blender/check_mesh.py:41-44, claude-video-skills/skills/render-checks/SKILL.md.material:31 (MIT, Imaginative Prompting)
+# Source: de-kat-windmill/blender/check_mesh.py:41-44, claude-video-skills/skills/render-checks/SKILL.md:31 (MIT, Imaginative Prompting)
 [[check]]
 field = "marking-depth"
 who = "code"

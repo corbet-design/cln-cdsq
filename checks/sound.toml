@@ -76,13 +76,13 @@ ask = "Does the tonal colour of the sound match the timbre traits in the entry?"
 kept = "Spectral balance and texture match all listed timbre descriptors."
 reason = ""
 
-# Source: Schema.org AudioObject duration (https://schema.org/AudioObject)
+# Source: Schema.org AudioObject duration (https://schema.org/AudioObject) measured by cgsq
 [[check]]
 field = "duration"
 who = "code"
-how = "Read audio sample count and sample rate and compute duration in seconds."
+how = "Read audio sample count and sample rate (cgsq measure reports durationMs) and convert to seconds."
 measure = "audio.duration"
-tool = ""
+tool = "cgsq measure"
 kept = "Measured duration in seconds lies inside the entry's [min, max] range."
 reason = "duration"
 
@@ -217,9 +217,9 @@ reason = ""
 [[check]]
 field = "loudness"
 who = "code"
-how = "Run ITU-R BS.1770 / EBU R 128 gated integrated loudness metering (requires duration >= 400 ms)."
+how = "Run ITU-R BS.1770 / EBU R 128 gated integrated loudness metering via cgsq measure (requires duration >= 400 ms; check integratedLufs)."
 measure = "audio.loudness"
-tool = ""
+tool = "cgsq measure"
 kept = "Measured integratedLufs is within +/-0.5 LU of the entry's LUFS target."
 reason = "loudness"
 
@@ -244,7 +244,7 @@ tool = ""
 kept = "True peak, crest factor, loudness range, high-frequency bandwidth, and phone-band energy hold without clipping or dulling."
 reason = "clipping"
 
-# Source: most-satisfying-animation/sandcastles/code/tools/check_seam.py:60-95, teams/antigravity-first-impression/code/audio/verify_audio_full.py:98-117,248-270, claude-video-skills/skills/rendering/SKILL.md.material:70-88 (MIT, Imaginative Prompting)
+# Source: most-satisfying-animation/sandcastles/code/tools/check_seam.py:60-95, teams/antigravity-first-impression/code/audio/verify_audio_full.py:98-117,248-270, claude-video-skills/skills/rendering/SKILL.md:70-88 (MIT, Imaginative Prompting)
 [[check]]
 field = "whole"
 who = "code"

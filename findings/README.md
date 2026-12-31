@@ -1,6 +1,6 @@
 # Findings
 
-Production conclusions belong at `findings/<category>/<entry path>/<date>-<name>.toml` (`cds/docs/LOOP.md`). Individual check runs, person remarks, and outlet returns stay where they arise; only the traced conclusion lives here.
+Production conclusions belong at `findings/<category>/<entry path>/<date>-<name>.toml` (`cds/docs/LOOP.md`). Individual check runs, person remarks, and outlet returns stay where they arise (`cgs`, `cai`, outlets); only the traced conclusion lives here.
 
 ## Fields of a finding
 

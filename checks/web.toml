@@ -1,0 +1,344 @@
+# Checks for cdsw/form.toml (web), in field order.
+contract = 1
+category = "web"
+
+[[check]]
+field = "character"
+who = "model"
+how = "Inspect rendered desktop (~1280 px) and mobile (~390 px) views of the page and compare overall compositional feel against the adjectives in character, strongest first."
+ask = "Does the rendered page carry the compositional adjectives listed in character?"
+kept = "Overall page composition matches the entry's character adjectives."
+reason = "off_style"
+
+[[check]]
+field = "signature"
+who = "person"
+how = "Open the rendered page blind alongside peer sites and check whether the defining compositional move named in signature is immediately clear."
+ask = "Is the defining compositional move in signature clearly recognisable?"
+kept = "Reviewer recognises the signature compositional move without needing explanation."
+reason = "off_style"
+
+[[check]]
+field = "never"
+who = "model"
+how = "Inspect rendered desktop and mobile views, DOM landmarks, overlays, and chrome against every compositional pattern or habit listed in never."
+ask = "Is the page completely free of every forbidden pattern in never?"
+kept = "Zero violations of any rule in never appear on the page."
+reason = "off_brief"
+
+[[check]]
+field = "look"
+who = "model"
+how = "Compare page ground, surface, ink, accent, typefaces, type scale, corners, borders, elevation, and spacing tokens against the referenced cdsl look entry."
+ask = "Do the page's colours, typefaces, surfaces, and spacing follow the referenced look?"
+kept = "Visual tokens match the linked cdsl look."
+reason = "palette"
+
+[[check]]
+field = "ui"
+who = "model"
+how = "Inspect interactive controls, navigation shell, grouping, density, runtime appearance switching, narrow-layout reflow, focus indicators, target sizes, and reduced motion against the referenced cdsu ui entry."
+ask = "Do interactive controls, navigation behaviour, and states follow the referenced ui entry?"
+kept = "Interactive shell and component behaviour match the linked cdsu ui."
+reason = "off_style"
+
+[[check]]
+field = "outline"
+who = "model"
+how = "When outline is set, map the rendered page's sections in order and verify their sequence, roles, and progression match the referenced cdso outline entry."
+ask = "Do the page's sections and progression follow the referenced outline?"
+kept = "Section sequence and roles align with the linked cdso outline (or omitted when unset)."
+reason = "off_brief"
+
+[[check]]
+field = "page-role"
+who = "model"
+how = "Inspect the opening promise, navigation chrome, proof density, and body structure to classify the page's primary role as landing, product, docs, article, directory, or profile."
+ask = "Does the page structure clearly serve the job named in page-role?"
+kept = "Opening emphasis, chrome, and proof match page-role."
+reason = "off_style"
+
+[[check]]
+field = "content-width"
+who = "code"
+how = "At a viewport wider than content-width (such as max(1440, content-width + 160) CSS px), measure the border-box rendered width (getBoundingClientRect().width) in CSS px of the main page container (omit check when content-width is unset for fluid full-bleed layouts)."
+measure = "layout.content_width"
+tool = ""
+kept = "Main container width on wide viewports matches content-width within +/-2 px (or remains fluid when unset)."
+reason = "dimensions"
+
+# Source: Butterick's Practical Typography — Line length (https://practicaltypography.com/line-length.html)
+[[check]]
+field = "measure"
+who = "code"
+how = "At a desktop viewport wide enough for the prose column to reach its full width (such as >= content-width, or ~1280-1440 px when unset), count characters including spaces per wrapped line across running prose paragraphs inside the main column—excluding short final paragraph lines, single-line paragraphs, and captions—and compute the median line measure."
+measure = "type.line_measure"
+tool = ""
+kept = "Median running prose line length lies inside the entry's [min, max] character range."
+reason = "type"
+
+[[check]]
+field = "band-polarity"
+who = "model"
+how = "Inspect background polarity and surface alternation across every vertical section from top to bottom against uniform, alternating, contrasting-bands, or hero-only-dark."
+ask = "Do vertical bands alternate or invert ground polarity according to band-polarity?"
+kept = "Section ground progression matches band-polarity."
+reason = "palette"
+
+# Source: Nielsen Norman Group — The Fold Manifesto (https://www.nngroup.com/articles/page-fold-manifesto/)
+[[check]]
+field = "hero-layout"
+who = "model"
+how = "Inspect the opening viewport above the fold at desktop (~1280x800) to verify split, stacked-centre, stacked-left, full-bleed, minimal-title, or none."
+ask = "Is the opening screen arranged in the layout named by hero-layout?"
+kept = "Above-the-fold spatial arrangement matches hero-layout."
+reason = "off_style"
+
+[[check]]
+field = "hero-promise"
+who = "model"
+how = "Read the primary opening headline and subcopy above the fold (when hero-layout is not none) and classify as outcome, identity, question, or headline-only."
+ask = "Does the opening headline state the promise kind named in hero-promise?"
+kept = "Opening headline framing matches hero-promise."
+reason = "off_style"
+
+[[check]]
+field = "hero-anchor"
+who = "model"
+how = "Inspect the primary visual or functional centerpiece inside the first viewport (when hero-layout is not none) against none, terminal-demo, product-ui, diagram, photograph, video, illustration, or ambient-canvas."
+ask = "Does the opening screen centre on the visual or functional anchor in hero-anchor?"
+kept = "Hero centerpiece matches hero-anchor."
+reason = "off_style"
+
+# Source: Nielsen Norman Group — The Fold Manifesto (https://www.nngroup.com/articles/page-fold-manifesto/)
+[[check]]
+field = "fold-peek"
+who = "model"
+how = "Inspect the bottom edge of the opening 1280x800 viewport (when hero-layout is not none) to check whether next-section peeks in, scroll-cue is shown, or the frame is self-contained."
+ask = "Does the bottom of the opening viewport signal continuation as set in fold-peek?"
+kept = "Fold-edge continuation behaviour matches next-section, scroll-cue, or self-contained."
+reason = "off_style"
+
+[[check]]
+field = "section-flow"
+who = "model"
+how = "Inspect body sections below the hero across the full page height to classify stacked-bands, continuous-prose, multi-column, or bento-grid."
+ask = "Are body sections arranged spatially according to section-flow?"
+kept = "Body section layout pattern matches section-flow."
+reason = "off_style"
+
+[[check]]
+field = "section-rhythm"
+who = "model"
+how = "Inspect vertical padding and gaps between consecutive body sections on desktop to verify tight, balanced, spacious, or paged-sheets cadence."
+ask = "Does vertical spacing between major page sections match section-rhythm?"
+kept = "Inter-section vertical cadence matches section-rhythm."
+reason = "off_style"
+
+[[check]]
+field = "section-budget"
+who = "code"
+how = "Count top-level main body sections inside <main> between header and footer (excluding any opening hero band even when placed inside <main>): count <section> elements or distinct visual bands, or count top-level <h2> divisions inside <main> when section-flow is continuous-prose."
+measure = "web.section_count"
+tool = ""
+kept = "Body section count falls inside the entry's [min, max] section-budget range."
+reason = ""
+
+# Source: W3C WCAG 2.2 SC 1.4.10 Reflow (https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+[[check]]
+field = "small-screen"
+who = "model"
+how = "Compare desktop (~1280 px) and narrow mobile (~360-390 px) views—including scrolled mobile states when unstick-header is listed and interactive sidebar disclosure/drawer toggles when collapse-sidebars is listed—to verify every compositional shift in small-screen (visual-first, copy-first, trim-secondary, unstick-header, collapse-sidebars, compact-rhythm; or desktop order and behaviour preserved when empty)."
+ask = "Does narrow-viewport composition adapt using only the shifts named in small-screen?"
+kept = "Mobile composition shifts match small-screen without missing or unwanted reordering."
+reason = "off_style"
+
+# Source: WAI-ARIA Authoring Practices Guide — Landmarks (https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html)
+[[check]]
+field = "header-behaviour"
+who = "model"
+how = "Scroll down and back up on desktop (~1280 px) while observing the banner header to verify static, sticky, hide-on-scroll, or none."
+ask = "Does the top header behave during scroll as specified by header-behaviour?"
+kept = "Header scroll behaviour matches static, sticky, hide-on-scroll, or none."
+reason = "off_style"
+
+[[check]]
+field = "header-slots"
+who = "model"
+how = "Inspect all controls and links inside the repeating top header (excluding CTA buttons governed by cta-placement) and verify they match header-slots (empty when header-behaviour is none)."
+ask = "Does the repeating top header contain the items listed in header-slots without unlisted controls?"
+kept = "Header items match header-slots without missing or unrequested controls."
+reason = "off_style"
+
+# Source: WAI-ARIA Authoring Practices Guide — Landmarks (https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html)
+[[check]]
+field = "sidebars"
+who = "model"
+how = "Inspect wide desktop viewports (~1280 px) for persistent side columns flanking <main> and classify as [\"none\"] or the set of site-tree, toc, and metadata-rail."
+ask = "Do persistent side columns on wide viewports match sidebars?"
+kept = "Sidebar presence and roles match the entry's sidebars list."
+reason = "off_style"
+
+# Source: WAI-ARIA Authoring Practices Guide — Landmarks (https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html)
+[[check]]
+field = "footer-layout"
+who = "model"
+how = "Inspect the bottom contentinfo landmark at full width to classify none, colophon, split-strip, multi-column, or card-band."
+ask = "Does the page footer match the structure named in footer-layout?"
+kept = "Footer layout matches footer-layout."
+reason = "off_style"
+
+[[check]]
+field = "footer-slots"
+who = "model"
+how = "Read all links, toggles, notes, and imprints inside the footer and verify they match footer-slots (empty when footer-layout is none)."
+ask = "Does the footer contain the items listed in footer-slots without unlisted clutter?"
+kept = "Footer items align with footer-slots."
+reason = "off_style"
+
+[[check]]
+field = "cta-placement"
+who = "model"
+how = "Inspect the whole page from header to footer to verify every call-to-action button sits only in the slots listed in cta-placement (or none appear when [\"none\"])."
+ask = "Do call-to-action buttons appear in every location listed in cta-placement and nowhere outside them?"
+kept = "CTA locations match cta-placement."
+reason = "off_style"
+
+# Source: U.S. Web Design System (USWDS) — Button (https://designsystem.digital.gov/components/button/)
+[[check]]
+field = "cta-cap"
+who = "model"
+how = "Inspect each CTA cluster or section on the page and count competing primary-style action buttons against cta-cap (0 when cta-placement is [\"none\"])."
+ask = "Does every CTA cluster stay at or below cta-cap competing primary actions?"
+kept = "No CTA cluster or section exceeds cta-cap competing primary actions."
+reason = "off_style"
+
+[[check]]
+field = "proof-kinds"
+who = "model"
+how = "Inspect credibility and evidence blocks on the page and classify each against none, live-output, source-evidence, architecture, metrics, comparison, testimonials, logos, or author-card."
+ask = "Does the page present credible evidence matching the kinds listed in proof-kinds without unlisted filler?"
+kept = "Proof blocks match proof-kinds without unsupported filler."
+reason = "off_style"
+
+[[check]]
+field = "visual-share"
+who = "model"
+how = "Scroll the full page and estimate the proportion of pictures, screenshots, and diagrams relative to text against none, sparse, balanced, or visual-led."
+ask = "Does the amount of visual media relative to text match visual-share?"
+kept = "Visual-to-prose balance matches none, sparse, balanced, or visual-led."
+reason = "off_style"
+
+[[check]]
+field = "visual-placement"
+who = "model"
+how = "Inspect how visuals sit inside body sections below the hero and verify they follow only the patterns in visual-placement ([\"none\"] when absent)."
+ask = "Are body-section visuals positioned according to visual-placement?"
+kept = "Body visual placement matches the entry's visual-placement list."
+reason = "off_style"
+
+[[check]]
+field = "code-role"
+who = "model"
+how = "Inspect body sections below the hero for code snippets or terminal blocks and classify as none, install-block, prose-interleaved, or side-column."
+ask = "Do code or terminal blocks in body sections follow code-role?"
+kept = "Body code placement matches code-role."
+reason = "off_style"
+
+# Source: web.dev — Performance budgets 101 (https://web.dev/articles/performance-budgets-101); GoogleChrome/lighthouse total-byte-weight (https://github.com/GoogleChrome/lighthouse, Apache-2.0)
+[[check]]
+field = "weight-budget"
+who = "code"
+how = "Load the page cold with an empty cache via Lighthouse (total-byte-weight) and sum compressed transferSize bytes across all initial network requests (HTML, CSS, JS, fonts, and initial visuals), dividing by 1000 for KB."
+measure = "web.transfer_kb"
+tool = "lighthouse"
+kept = "Cold-cache initial transferred page weight is at or below weight-budget KB."
+reason = "size"
+
+[[check]]
+field = "script-budget"
+who = "model"
+how = "Inspect delivered HTML and network script requests on load to classify client JavaScript architecture as zero-js, minimal-islands, or hydrated-app."
+ask = "Does the delivered page's client JavaScript footprint follow script-budget?"
+kept = "Client-side scripting matches zero-js, minimal-islands, or hydrated-app."
+reason = "off_style"
+
+# Source: web.dev — Best practices for fonts (https://web.dev/articles/font-best-practices)
+[[check]]
+field = "font-loading"
+who = "code"
+how = "Inspect CSS @font-face declarations, font stylesheet <link> hosts, and loaded webfont requests on the rendered page: system-only requires zero @font-face rules and zero webfont requests; self-hosted requires at least one loaded same-origin or data: webfont and zero third-party font or font-stylesheet origins; external-cdn requires at least one third-party font or font-stylesheet origin."
+measure = "web.font_loading"
+tool = ""
+kept = "Webfont request origins match system-only, self-hosted, or external-cdn."
+reason = "type"
+
+# Source: The Open Graph protocol (https://ogp.me/); Next.js generateMetadata (https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+[[check]]
+field = "share-card"
+who = "code"
+how = "Parse <head> metadata (title, meta description, og:title, og:type, og:url, og:description, og:image, article:published_time, article:author, twitter:card) on the delivered HTML: large-card requires og:title, og:description, og:url, og:image, and twitter:card = \"summary_large_image\"; summary-only requires compact title, description, og:url, and square image metadata without summary_large_image; article-card requires og:type = \"article\", og:url, og:image, and article metadata (such as article:published_time or article:author); minimal requires HTML title and meta description with no og:image."
+measure = "web.share_card"
+tool = ""
+kept = "Open Graph and card meta tags satisfy the entry's share-card profile."
+reason = "format"
+
+[[check]]
+field = "machine-views"
+who = "code"
+how = "Check HTML <head>/<link>/footer endpoints and site routes for each declared machine-readable view in machine-views (rss-atom, sitemap, json-ld, llms-txt, mcp-endpoint, markdown-twin; none when only HTML is published)."
+measure = "web.machine_views"
+tool = ""
+kept = "Every machine-readable counterpart listed in machine-views resolves cleanly with valid structure."
+reason = "format"
+
+# --- Whole-page vitals, landmarks, alt text, reflow, and hierarchy checks ---
+
+# Source: web.dev — Web Vitals (https://web.dev/articles/vitals); web.dev — Total Blocking Time (https://web.dev/articles/tbt); GoogleChrome/lighthouse (https://github.com/GoogleChrome/lighthouse, Apache-2.0)
+[[check]]
+field = "whole"
+who = "code"
+how = "Run Lighthouse on the rendered page to measure Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and Total Blocking Time (TBT) in navigation mode, plus Interaction to Next Paint (INP) in timespan mode with unsimulated throttling (devtools or provided) and scripted interactions (using navigation-mode TBT on zero-js or non-interactive pages where INP is notApplicable). Starting thresholds: LCP <= 2.5 s, CLS <= 0.1, TBT <= 200 ms mobile / <= 150 ms desktop, INP <= 200 ms."
+measure = "web.vitals"
+tool = "lighthouse"
+kept = "Rendered page loads fast, responds promptly, and stays visually stable within Core Web Vitals and TBT targets."
+reason = ""
+
+# Source: WAI-ARIA Authoring Practices Guide — Landmarks (https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/general-principles.html); dequelabs/axe-core (https://github.com/dequelabs/axe-core, MPL-2.0)
+[[check]]
+field = "whole"
+who = "code"
+how = "Run axe-core landmark and heading rules (landmark-one-main, landmark-no-duplicate-banner, landmark-no-duplicate-contentinfo, landmark-no-duplicate-main, landmark-unique, region, page-has-heading-one, heading-order) on the rendered DOM and fail on any violation across those rules (including moderate impact)."
+measure = "web.landmarks"
+tool = "axe-core"
+kept = "Page has valid landmark structure, one main, at least one h1, and no skipped downward heading levels."
+reason = ""
+
+# Source: dequelabs/axe-core image-alt & input-image-alt (https://github.com/dequelabs/axe-core, MPL-2.0)
+[[check]]
+field = "whole"
+who = "code"
+how = "Run axe-core text-alternative rules (image-alt, input-image-alt) on the rendered DOM and fail on any violation, allowing alt=\"\" or presentational role on decorative images while rejecting missing alt or whitespace-only alt."
+measure = "web.alt_text"
+tool = "axe-core"
+kept = "Informative images and image inputs have valid alternative text, and decorative images carry alt=\"\" or presentational role."
+reason = "alt_text"
+
+# Source: W3C WCAG 2.2 SC 1.4.10 Reflow (https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+[[check]]
+field = "whole"
+who = "code"
+how = "Render the page at desktop (~1280x800), mobile (~390x844), and narrow 320 CSS px viewports; check documentElement.scrollWidth <= clientWidth and zero overlapping or clipped sections, then scroll through the full page to settle any lazy-loaded images (<img loading=\"lazy\">) before checking complete && naturalWidth > 0 on rendered <img> elements and zero failed stylesheets."
+measure = "web.reflow"
+tool = ""
+kept = "Page reflows across 320 px, mobile, and desktop viewports without horizontal overflow, overlap, or broken media."
+reason = "safe_area"
+
+# Source: Nielsen Norman Group — Visual Hierarchy in UX (https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)
+[[check]]
+field = "whole"
+who = "person"
+how = "View desktop (~1280 px) and mobile (~390 px) full-page captures and apply the squint test to the opening screen and body flow."
+ask = "Do the page's primary elements (opening heading or promise, any visual anchor or primary action, and body sections) read in clear order on both desktop and mobile without visual clutter?"
+kept = "The whole page reads clearly at a glance with coherent hierarchy across viewports."
+reason = "off_style"

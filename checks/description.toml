@@ -43,7 +43,7 @@ reason = "likeness"
 [[check]]
 field = "blinding"
 who = "code"
-how = "Scan candidates/<letter>/ (entry.toml, words.md, example.toml, and example files) for model names, writer names, or request IDs; verify provenance is isolated to made.toml."
+how = "Scan candidates/<letter>/ (entry.toml, words.md, example.toml, and example files) for model names, writer names, or cai request IDs; verify provenance is isolated to made.toml."
 measure = "description.blinding"
 tool = ""
 kept = "No model name, writer identity, or request ID appears anywhere inside candidates/<letter>/."

@@ -161,6 +161,15 @@ kept = "Slide density and focus match strict, grouped, or dense."
 reason = "off_style"
 
 [[check]]
+field = "body-size"
+who = "code"
+how = "Divide the height of ordinary body text on content slides by the shorter side of the slide * 100."
+measure = "type.font_size"
+tool = ""
+kept = "Ordinary body text is body-size percent of the shorter side; short lists may be larger."
+reason = "type"
+
+[[check]]
 field = "min-body-size"
 who = "code"
 how = "Divide smallest body text height (in px or pt) on content slides by slide height * 100."
