@@ -17,7 +17,6 @@
 | [findings/](findings/README.md) | `findings/<category>/<entry path>/<date>-<name>.toml`: conclusions traced from production signals |
 | [guide.md](guide.md) | how to write a check, plus the `cgsq` building list of unimplemented `measure`s |
 | [tracing.md](tracing.md) | how to walk back the production chain to find where a failure came from |
-| `tools/` | `checks_check.py`: what `cds check` does not yet refuse here |
 
 `cds check .` checks this repository; `cds` comes from <https://git.corbet.ch/corbet-design/cln-cds>.
 
